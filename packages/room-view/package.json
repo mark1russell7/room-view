@@ -32,6 +32,8 @@
     "./sample": "./src/sample.ts",
     "./three": "./src/three.ts",
     "./marks": "./src/marks.ts",
+    "./catalog": "./src/catalog.ts",
+    "./testing": "./src/testing.ts",
     "./import": "./src/plan-import.ts",
     "./package.json": "./package.json"
   },
@@ -62,6 +64,7 @@
   },
   "devDependencies": {
     "@mark1russell7/cue": "^2.0.0",
+    "@mark1russell7/splay": "^0.2.8",
     "@types/node": "^26.6.5",
     "@types/three": "^0.187.0",
     "@vitest/coverage-v8": "^5.0.3",
@@ -103,6 +106,16 @@
         "types": "./build/marks.d.ts",
         "import": "./build/marks.js",
         "default": "./build/marks.js"
+      },
+      "./catalog": {
+        "types": "./build/catalog.d.ts",
+        "import": "./build/catalog.js",
+        "default": "./build/catalog.js"
+      },
+      "./testing": {
+        "types": "./build/testing.d.ts",
+        "import": "./build/testing.js",
+        "default": "./build/testing.js"
       },
       "./import": {
         "types": "./build/plan-import.d.ts",

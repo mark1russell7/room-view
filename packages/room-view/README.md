@@ -454,6 +454,37 @@ console.log(interior[0]?.floor, interior[0]?.depth);
 - `outer` is the length on the outside. `depth` is the least distance from the floor to the outer wall of another floor. A floor with an outer wall has the depth 0.
 - The result has no item for a floor of `outside`.
 
+## The room as a catalog component
+
+The entry `/catalog` has the component record `ROOM_RECORD` and its mount function `mountRoom`. A host of components reads the record, and it calls the mount function with an element.
+
+```ts
+import { mountRoom, ROOM_RECORD } from "@mark1russell7/room-view/catalog";
+
+const mounted = mountRoom(element, {
+  props: { label: "The living room", view: "home" },
+  rows: { scenes: [scene] },
+  emit: (event, payload) => handle(event, payload),
+  theme: "light",
+});
+mounted.update(newRows, newProps);
+mounted.destroy();
+```
+
+- The rows are data of the shape `room` (`ROOM_SHAPE`): one scene in the part `scenes`. The scene has the room, its objects and its layers.
+- The props are `label`, `view` (`home` or `top`) and `mode` (`auto` or `plan`). `ROOM_RECORD.props` has their JSON Schema.
+- The component draws the plan as SVG and a table of the objects at once. A person with a keyboard selects an object with the button in its row.
+- In a browser with WebGL 2, the component then loads the entry `/three` with a dynamic import and shows the 3D model. The entry `/catalog` has no static import of three.js.
+- The 3D model stops and gives back its graphics memory when the element leaves the screen. It comes back with the element.
+- The event `pick` gives the record that a person chose: `{ record, kind, id }`, or nulls for no record.
+- A browser with no WebGL 2 gets an error record: the status line, a log record and the event `error`. The plan and the table stay.
+- A row that the component cannot read gives the same error record. The component does not throw.
+- Each render has a span (`room_view.render`) and two metric points (`room_view.renders` and `room_view.render.duration`). The page gives the tracer, the meter and the logger.
+- The view follows the property `color-scheme` of the page. It has one column, and its buttons are 44 px high.
+
+An add-on package makes its own component with `mountScene`. It gives the add-ons, the function for the marks and its note. `@mark1russell7/electrical/catalog` is the first.
+The splay registry of shapes has no shape `room` yet. Give `ROOM_SHAPE` to `checkRecord` and `validate` in a list with the shapes of splay.
+
 ## The entries
 
 | Entry | What it has |
@@ -464,6 +495,8 @@ console.log(interior[0]?.floor, interior[0]?.depth);
 | `@mark1russell7/room-view/marks` | `layerMarks` and the type `AddOnMarks`: the marks of the layers of a scene, as plain data for a viewer. |
 | `@mark1russell7/room-view/import` | `importPlan`, `readLegend`, `readPens`, `readWallLines`, `snapEnds`, `wallPairs` and `findBridges`: a room record from the vector paths of a floor plan drawing. |
 | `@mark1russell7/room-view/three` | `createRoomViewer`, the themes and `solidGeometry`: the viewer in a page. It needs the package `three`. |
+| `@mark1russell7/room-view/catalog` | `ROOM_RECORD`, `ROOM_SHAPE`, `mountRoom` and `mountScene`: the room viewer as a component of the catalog of splay. It has no static import of three.js. |
+| `@mark1russell7/room-view/testing` | `FakePage`, `fakeKit` and `fakeTelemetry`: a fake page, a fake 3D model and a fake tracer for the tests of a room component. |
 
 The schemas examine the form of a record: the fields and their types. The checks examine its meaning. Use the two for a record from a file:
 

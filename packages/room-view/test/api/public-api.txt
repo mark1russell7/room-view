@@ -203,22 +203,66 @@ SAMPLE_SURVEY: build/sample.d.ts#SAMPLE_SURVEY
 
 ## ./three (build/three.d.ts): names
 
-DARK_THEME: build/three.d.ts#DARK_THEME
-LIGHT_THEME: build/three.d.ts#LIGHT_THEME
-type RoomViewer: build/three.d.ts#RoomViewer
-type RoomViewerOptions: build/three.d.ts#RoomViewerOptions
-type SolidPlacement: build/three.d.ts#SolidPlacement
-type ViewName: build/three.d.ts#ViewName
-type ViewerPick: build/three.d.ts#ViewerPick
-type ViewerRecord: build/three.d.ts#ViewerRecord
-type ViewerTheme: build/three.d.ts#ViewerTheme
-createRoomViewer: build/three.d.ts#createRoomViewer
-solidGeometry: build/three.d.ts#solidGeometry
+DARK_THEME: build/three.chunk.d.ts#DARK_THEME
+LIGHT_THEME: build/three.chunk.d.ts#LIGHT_THEME
+type RoomViewer: build/three.chunk.d.ts#RoomViewer
+type RoomViewerOptions: build/three.chunk.d.ts#RoomViewerOptions
+type SolidPlacement: build/three.chunk.d.ts#SolidPlacement
+type ViewName: build/three.chunk.d.ts#ViewName
+type ViewerPick: build/three.chunk.d.ts#ViewerPick
+type ViewerRecord: build/three.chunk.d.ts#ViewerRecord
+type ViewerTheme: build/three.chunk.d.ts#ViewerTheme
+createRoomViewer: build/three.chunk.d.ts#createRoomViewer
+solidGeometry: build/three.chunk.d.ts#solidGeometry
 
 ## ./marks (build/marks.d.ts): names
 
-AddOnMarks: build/marks.d.ts#AddOnMarks
-layerMarks: build/marks.d.ts#layerMarks
+AddOnMarks: build/marks.chunk.d.ts#AddOnMarks
+layerMarks: build/marks.chunk.d.ts#layerMarks
+
+## ./catalog (build/catalog.d.ts): names
+
+ROOM_RECORD: build/catalog.d.ts#ROOM_RECORD
+ROOM_SHAPE: build/catalog.d.ts#ROOM_SHAPE
+type RecordModule: build/catalog.d.ts#RecordModule
+type RecordSchema: build/catalog.d.ts#RecordSchema
+SCENE_ATTRIBUTES: build/scene-mount.chunk.d.ts#SCENE_ATTRIBUTES
+SCENE_FAULT_MESSAGE: build/scene-mount.chunk.d.ts#SCENE_FAULT_MESSAGE
+SCENE_METRICS: build/scene-mount.chunk.d.ts#SCENE_METRICS
+SCENE_RENDER_SPAN: build/scene-mount.chunk.d.ts#SCENE_RENDER_SPAN
+SCENE_SCOPE: build/scene-mount.chunk.d.ts#SCENE_SCOPE
+type SceneAttributes: build/scene-mount.chunk.d.ts#SceneAttributes
+type SceneComponent: build/scene-mount.chunk.d.ts#SceneComponent
+type SceneFault: build/scene-mount.chunk.d.ts#SceneFault
+type SceneKit: build/scene-mount.chunk.d.ts#SceneKit
+type SceneLogger: build/scene-mount.chunk.d.ts#SceneLogger
+type SceneMountInput: build/scene-mount.chunk.d.ts#SceneMountInput
+type SceneMounted: build/scene-mount.chunk.d.ts#SceneMounted
+type ScenePicked: build/scene-mount.chunk.d.ts#ScenePicked
+type SceneProps: build/scene-mount.chunk.d.ts#SceneProps
+type SceneRead: build/catalog.d.ts#SceneRead
+type SceneRecord: build/catalog.d.ts#SceneRecord
+type SceneRender: build/scene-mount.chunk.d.ts#SceneRender
+type SceneRenderCause: build/scene-mount.chunk.d.ts#SceneRenderCause
+type SceneRenderFacts: build/scene-mount.chunk.d.ts#SceneRenderFacts
+type SceneTelemetry: build/scene-mount.chunk.d.ts#SceneTelemetry
+logFault: build/scene-mount.chunk.d.ts#logFault
+mountRoom: build/catalog.d.ts#mountRoom
+mountScene: build/scene-mount.chunk.d.ts#mountScene
+readScene: build/catalog.d.ts#readScene
+renderTelemetry: build/scene-mount.chunk.d.ts#renderTelemetry
+
+## ./testing (build/testing.d.ts): names
+
+FakeElement: build/testing.d.ts#FakeElement
+FakeMedia: build/testing.d.ts#FakeMedia
+FakeObserver: build/testing.d.ts#FakeObserver
+FakePage: build/testing.d.ts#FakePage
+type FakePageState: build/testing.d.ts#FakePageState
+type FakeViewer: build/testing.d.ts#FakeViewer
+type TelemetryLog: build/testing.d.ts#TelemetryLog
+fakeKit: build/testing.d.ts#fakeKit
+fakeTelemetry: build/testing.d.ts#fakeTelemetry
 
 ## ./import (build/plan-import.d.ts): names
 
@@ -266,6 +310,96 @@ snapEnds: build/plan-import.d.ts#snapEnds
 wallPairs: build/plan-import.d.ts#wallPairs
 
 ## Declarations
+
+### build/catalog.d.ts#ROOM_RECORD
+export declare const ROOM_RECORD: SceneRecord;
+
+### build/catalog.d.ts#ROOM_SHAPE
+export declare const ROOM_SHAPE: {
+  readonly id: "room";
+  readonly title: "Room";
+  readonly description: "One room with its placed objects and the layers of its add-ons, as a record of the format scene/2 or room/2.";
+  readonly parts: readonly [{
+    readonly name: "scenes";
+    readonly description: "The scene. The row keeps each field of the record: the room, the objects and the layers.";
+    readonly minRows: 1;
+    readonly maxRows: 1;
+    readonly fields: readonly [{
+      readonly name: "schema";
+      readonly kind: "text";
+      readonly role: "label";
+      readonly description: "The name of the format of the record, for example scene/2.";
+    }];
+  }];
+};
+
+### build/catalog.d.ts#RecordModule
+interface RecordModule {
+  readonly href: string;
+  readonly export: string;
+}
+
+### build/catalog.d.ts#RecordSchema
+type RecordSchema = Readonly<Record<string, unknown>>;
+
+### build/catalog.d.ts#SceneRead
+type SceneRead = {
+  readonly ok: true;
+  readonly scene: Scene;
+} | {
+  readonly ok: false;
+  readonly errors: readonly string[];
+};
+
+### build/catalog.d.ts#SceneRecord
+interface SceneRecord {
+  readonly id: string;
+  readonly version: string;
+  readonly kind: "diagram";
+  readonly places: readonly string[];
+  readonly title: string;
+  readonly hint: string;
+  readonly icon: readonly string[];
+  readonly layer: string;
+  readonly order: number;
+  readonly accepts: readonly {
+    readonly shape: string;
+    readonly min?: number;
+    readonly max?: number;
+  }[];
+  readonly props: RecordSchema;
+  readonly actions: readonly {
+    readonly event: string;
+    readonly payload: RecordSchema;
+    readonly says: string;
+  }[];
+  readonly module: RecordModule;
+  readonly fits: readonly {
+    readonly words: readonly string[];
+    readonly weight: number;
+  }[];
+  readonly preview: {
+    readonly props?: unknown;
+    readonly rows?: unknown;
+  };
+  readonly tests: {
+    readonly fit: readonly {
+      readonly props?: unknown;
+      readonly rows?: unknown;
+    }[];
+    readonly misfit: readonly {
+      readonly props?: unknown;
+      readonly rows?: unknown;
+      readonly field: string;
+    }[];
+  };
+}
+
+### build/catalog.d.ts#mountRoom
+export declare function mountRoom(element: HTMLElement, input: SceneMountInput): SceneMounted;
+
+### build/catalog.d.ts#readScene
+export declare function readScene(rows: unknown, addOns?: readonly AddOn<unknown>[]): SceneRead;
 
 ### build/index.d.ts#FORM_CODES
 export declare const FORM_CODES: readonly ["form-schema", "form-collection", "form-field"];
@@ -938,14 +1072,14 @@ declare function resultScene(result: {
 ### build/level.chunk.d.ts#surveyAnchor
 declare function surveyAnchor(anchor: Anchor, frame: SurveyFrame): Anchor;
 
-### build/marks.d.ts#AddOnMarks
-export interface AddOnMarks<Layer> {
+### build/marks.chunk.d.ts#AddOnMarks
+interface AddOnMarks<Layer> {
   readonly schema: string;
   marks(layer: Layer, space: SceneSpace): readonly Mark[];
 }
 
-### build/marks.d.ts#layerMarks
-export declare function layerMarks(scene: Scene, addOns: readonly AddOn<unknown>[], marks: readonly AddOnMarks<unknown>[]): readonly Mark[];
+### build/marks.chunk.d.ts#layerMarks
+declare function layerMarks(scene: Scene, addOns: readonly AddOn<unknown>[], marks: readonly AddOnMarks<unknown>[]): readonly Mark[];
 
 ### build/plan-import.d.ts#AreaGate
 export interface AreaGate {
@@ -1358,6 +1492,125 @@ export declare const SAMPLE_SCENE: Scene;
 ### build/sample.d.ts#SAMPLE_SURVEY
 export declare const SAMPLE_SURVEY: Survey;
 
+### build/scene-mount.chunk.d.ts#SCENE_ATTRIBUTES
+declare const SCENE_ATTRIBUTES: {
+  readonly component: "room_view.component";
+  readonly cause: "room_view.cause";
+  readonly state: "room_view.state";
+  readonly marks: "room_view.marks";
+  readonly code: "room_view.fault";
+  readonly error: "error.type";
+};
+
+### build/scene-mount.chunk.d.ts#SCENE_FAULT_MESSAGE
+declare const SCENE_FAULT_MESSAGE = "The room component cannot draw its rows.";
+
+### build/scene-mount.chunk.d.ts#SCENE_METRICS
+declare const SCENE_METRICS: {
+  readonly renders: "room_view.renders";
+  readonly duration: "room_view.render.duration";
+};
+
+### build/scene-mount.chunk.d.ts#SCENE_RENDER_SPAN
+declare const SCENE_RENDER_SPAN = "room_view.render";
+
+### build/scene-mount.chunk.d.ts#SCENE_SCOPE
+declare const SCENE_SCOPE = "@mark1russell7/room-view/catalog";
+
+### build/scene-mount.chunk.d.ts#SceneAttributes
+type SceneAttributes = Readonly<Record<string, string | number>>;
+
+### build/scene-mount.chunk.d.ts#SceneComponent
+interface SceneComponent {
+  readonly component: string;
+  readonly label: string;
+  readonly addOns?: readonly AddOn<unknown>[] | undefined;
+  readonly marks?: ((scene: Scene, props: SceneProps) => readonly Mark[]) | undefined;
+  readonly note?: ((scene: Scene) => {
+    readonly text: string;
+    readonly fault: boolean;
+  } | undefined) | undefined;
+  readonly kit?: (() => Promise<SceneKit | undefined>) | undefined;
+}
+
+### build/scene-mount.chunk.d.ts#SceneFault
+interface SceneFault {
+  readonly code: "rows" | "draw" | "layer" | "no-webgl";
+  readonly message: string;
+}
+
+### build/scene-mount.chunk.d.ts#SceneKit
+interface SceneKit {
+  readonly createRoomViewer: typeof createRoomViewer;
+  readonly LIGHT_THEME: ViewerTheme;
+  readonly DARK_THEME: ViewerTheme;
+}
+
+### build/scene-mount.chunk.d.ts#SceneLogger
+interface SceneLogger {
+  warn(message: string, attributes: Readonly<Record<string, string>>): void;
+}
+
+### build/scene-mount.chunk.d.ts#SceneMountInput
+interface SceneMountInput {
+  readonly props?: SceneProps | null | undefined;
+  readonly rows?: unknown;
+  readonly emit?: ((event: string, payload?: unknown) => void) | undefined;
+  readonly theme?: "light" | "dark" | undefined;
+  readonly logger?: SceneLogger | undefined;
+  readonly telemetry?: SceneTelemetry | undefined;
+}
+
+### build/scene-mount.chunk.d.ts#SceneMounted
+interface SceneMounted {
+  update(rows: unknown, props?: SceneProps | null): void;
+  destroy(): void;
+}
+
+### build/scene-mount.chunk.d.ts#ScenePicked
+interface ScenePicked {
+  readonly record: string | null;
+  readonly kind: string | null;
+  readonly id: string | null;
+}
+
+### build/scene-mount.chunk.d.ts#SceneProps
+interface SceneProps {
+  readonly label?: string | undefined;
+  readonly view?: ViewName | undefined;
+  readonly mode?: "auto" | "plan" | undefined;
+  readonly kinds?: readonly string[] | undefined;
+  readonly continuousLoad?: number | undefined;
+  readonly near?: number | undefined;
+}
+
+### build/scene-mount.chunk.d.ts#SceneRender
+type SceneRender = (cause: SceneRenderCause, run: () => SceneRenderFacts) => void;
+
+### build/scene-mount.chunk.d.ts#SceneRenderCause
+type SceneRenderCause = "create" | "data" | "theme" | "view" | "visible";
+
+### build/scene-mount.chunk.d.ts#SceneRenderFacts
+interface SceneRenderFacts {
+  readonly state: "ready" | "empty" | "fault";
+  readonly marks: number;
+}
+
+### build/scene-mount.chunk.d.ts#SceneTelemetry
+interface SceneTelemetry {
+  readonly tracer?: SceneTracer | undefined;
+  readonly meter?: SceneMeter | undefined;
+}
+
+### build/scene-mount.chunk.d.ts#logFault
+declare function logFault(logger: SceneLogger | undefined, component: string, code: string, reason: string): void;
+
+### build/scene-mount.chunk.d.ts#mountScene
+declare function mountScene(element: HTMLElement, input: SceneMountInput, make: SceneComponent): SceneMounted;
+
+### build/scene-mount.chunk.d.ts#renderTelemetry
+declare function renderTelemetry(component: string, telemetry: SceneTelemetry | undefined): SceneRender;
+
 ### build/schema.d.ts#KindRecords
 export interface KindRecords {
   readonly room: Room;
@@ -1524,13 +1777,117 @@ declare function wallPoint(frame: WallFrame, along: number, across: number): Poi
 ### build/solids.chunk.d.ts#wallTransform
 declare function wallTransform(frame: WallFrame): Transform3;
 
-### build/three.d.ts#DARK_THEME
-export declare const DARK_THEME: ViewerTheme;
+### build/testing.d.ts#FakeElement
+export declare class FakeElement extends Tracked {
+  readonly attributes: Map<string, string>;
+  children: (FakeElement | string)[];
+  parent: FakeElement | undefined;
+  readonly ownerDocument: FakePage;
+  readonly tagName: string;
+  constructor(page: FakePage, tagName: string);
+  get textContent(): string;
+  set textContent(text: string);
+  append(...items: (FakeElement | string)[]): void;
+  replaceChildren(...items: (FakeElement | string)[]): void;
+  remove(): void;
+  setAttribute(name: string, value: string): void;
+  getAttribute(name: string): string | null;
+  removeAttribute(name: string): void;
+  find(test: (element: FakeElement) => boolean): FakeElement[];
+  byTag(tag: string): FakeElement[];
+  byClass(name: string): FakeElement[];
+  count(): number;
+  click(): void;
+}
 
-### build/three.d.ts#LIGHT_THEME
-export declare const LIGHT_THEME: ViewerTheme;
+### build/testing.d.ts#FakeMedia
+export declare class FakeMedia extends Tracked {
+  matches: boolean;
+  set(matches: boolean): void;
+}
 
-### build/three.d.ts#RoomViewer
+### build/testing.d.ts#FakeObserver
+export declare class FakeObserver {
+  readonly targets: object[];
+  constructor(state: FakePageState, callback: (entries: {
+    readonly isIntersecting: boolean;
+  }[]) => void);
+  observe(target: object): void;
+  disconnect(): void;
+  show(): void;
+  hide(): void;
+}
+
+### build/testing.d.ts#FakePage
+export declare class FakePage {
+  readonly state: FakePageState;
+  readonly media: FakeMedia;
+  readonly observers: FakeObserver[];
+  readonly defaultView: object;
+  constructor(observer?: boolean);
+  createElement(tag: string): FakeElement;
+  createElementNS(_space: string, tag: string): FakeElement;
+  host(): FakeElement;
+}
+
+### build/testing.d.ts#FakePageState
+interface FakePageState {
+  readonly listeners: Set<string>;
+  readonly observers: Set<FakeObserver>;
+}
+
+### build/testing.d.ts#FakeViewer
+interface FakeViewer extends RoomViewer {
+  readonly options: RoomViewerOptions;
+  readonly calls: string[];
+  disposed: boolean;
+  scene: Scene;
+  marks: readonly Mark[] | undefined;
+  view: ViewName | undefined;
+  selected: string | undefined;
+  choose(pick: ViewerPick | undefined, mark?: Mark): void;
+}
+
+### build/testing.d.ts#TelemetryLog
+interface TelemetryLog {
+  readonly spans: {
+    readonly name: string;
+    readonly attributes: Record<string, string | number>;
+    ended: boolean;
+    status: number | undefined;
+    exceptions: string[];
+  }[];
+  readonly counts: {
+    readonly name: string;
+    readonly value: number;
+    readonly attributes: Record<string, string | number> | undefined;
+  }[];
+  readonly times: {
+    readonly name: string;
+    readonly value: number;
+    readonly attributes: Record<string, string | number> | undefined;
+  }[];
+}
+
+### build/testing.d.ts#fakeKit
+export declare function fakeKit(webgl?: boolean): {
+  readonly kit: SceneKit;
+  readonly viewers: FakeViewer[];
+};
+
+### build/testing.d.ts#fakeTelemetry
+export declare function fakeTelemetry(): {
+  readonly telemetry: SceneTelemetry;
+  readonly log: TelemetryLog;
+};
+
+### build/three.chunk.d.ts#DARK_THEME
+declare const DARK_THEME: ViewerTheme;
+
+### build/three.chunk.d.ts#LIGHT_THEME
+declare const LIGHT_THEME: ViewerTheme;
+
+### build/three.chunk.d.ts#RoomViewer
 interface RoomViewer {
   readonly canvas: HTMLCanvasElement;
   setScene(scene: Scene, marks?: readonly Mark[]): void;
@@ -1542,7 +1899,7 @@ interface RoomViewer {
   dispose(): void;
 }
 
-### build/three.d.ts#RoomViewerOptions
+### build/three.chunk.d.ts#RoomViewerOptions
 interface RoomViewerOptions {
   readonly scene: Scene;
   readonly theme?: ViewerTheme | undefined;
@@ -1554,28 +1911,28 @@ interface RoomViewerOptions {
   readonly onSelect?: ((pick: ViewerPick | undefined, mark?: Mark) => void) | undefined;
 }
 
-### build/three.d.ts#SolidPlacement
+### build/three.chunk.d.ts#SolidPlacement
 interface SolidPlacement {
   readonly geometry: BufferGeometry;
   readonly position: Point3;
   readonly rotation: Rotation3;
 }
 
-### build/three.d.ts#ViewName
+### build/three.chunk.d.ts#ViewName
 type ViewName = "home" | "top";
 
-### build/three.d.ts#ViewerPick
+### build/three.chunk.d.ts#ViewerPick
 interface ViewerPick extends ViewerRecord {
   readonly solid: string;
 }
 
-### build/three.d.ts#ViewerRecord
+### build/three.chunk.d.ts#ViewerRecord
 interface ViewerRecord {
   readonly kind: SolidKind;
   readonly source: string;
 }
 
-### build/three.d.ts#ViewerTheme
+### build/three.chunk.d.ts#ViewerTheme
 interface ViewerTheme {
   readonly edge: string;
   readonly accent: string;
@@ -1593,8 +1950,8 @@ interface ViewerTheme {
   readonly ground: string;
 }
 
-### build/three.d.ts#createRoomViewer
-export declare function createRoomViewer(container: HTMLElement, options: RoomViewerOptions): RoomViewer | undefined;
+### build/three.chunk.d.ts#createRoomViewer
+declare function createRoomViewer(container: HTMLElement, options: RoomViewerOptions): RoomViewer | undefined;
 
-### build/three.d.ts#solidGeometry
-export declare function solidGeometry(solid: Solid): SolidPlacement;
+### build/three.chunk.d.ts#solidGeometry
+declare function solidGeometry(solid: Solid): SolidPlacement;

@@ -246,6 +246,9 @@ importers:
       '@mark1russell7/cue':
         specifier: ^2.0.0
         version: 2.1.5
+      '@mark1russell7/splay':
+        specifier: ^0.2.8
+        version: 0.2.8
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.11
@@ -289,6 +292,9 @@ importers:
       '@mark1russell7/cue':
         specifier: ^2.0.0
         version: 2.1.5
+      '@mark1russell7/splay':
+        specifier: ^0.2.8
+        version: 0.2.8
       '@types/node':
         specifier: ^26.6.5
         version: 26.6.11
@@ -729,6 +735,10 @@ packages:
     resolution: {integrity: sha512-IODICW4PK5rOYNA0WOOhHEWsjauGbEk95zBcq8jJdidoCmzQbORTvOXF2P8YiRW0gaQf2LndeBm5k2lrWc9zKg==}
     engines: {node: '>=22.12'}
 
+  '@mark1russell7/optional@1.7.0':
+    resolution: {integrity: sha512-HA4K5DP6Tbdgkz5yNl4aYnLSE5HwLwS1W5u9KV9vo6mzNF570pSs5jf/BaVq4uUl9aPcnzCjB4WKXjJgAjPuGQ==}
+    engines: {node: '>=22.12'}
+
   '@mark1russell7/predicates@0.1.6':
     resolution: {integrity: sha512-BSKFWxV4aSLLJ4cJgZ1jiDzV+LhbtNXaY0tf6WbL2tf4vICPBjb9r0Oxb1UNmR/Om+5Rn2vwyHy+/px4WhmpZg==}
     engines: {node: '>=22'}
@@ -783,6 +793,10 @@ packages:
         optional: true
       react:
         optional: true
+
+  '@mark1russell7/splay@0.2.8':
+    resolution: {integrity: sha512-hbYgnf6HH6zV0cvAxa4Q0c4yEb605HoTz7VxV/gklCQ2A7yLdgpn1xXalU4IWTY5NrIQ7I+uDaBkaYSRczfO+Q==}
+    engines: {node: '>=22'}
 
   '@mark1russell7/ste-lint@0.12.0':
     resolution: {integrity: sha512-zeD3SmwOtjOyM3BEfL2h1ltyU4BkYcZ4YoFgciHf/CgChaoCO74uUIjho3YKBC4agWrqiuQwrv91AvL3LeKu3g==}
@@ -2228,6 +2242,8 @@ snapshots:
 
   '@mark1russell7/optional@1.6.0': {}
 
+  '@mark1russell7/optional@1.7.0': {}
+
   '@mark1russell7/predicates@0.1.6': {}
 
   '@mark1russell7/quantity@0.4.8(zod@4.6.7)':
@@ -2262,6 +2278,10 @@ snapshots:
       '@mark1russell7/optional': 1.6.0
       '@mark1russell7/rigor-statistics': 0.2.36
       '@mark1russell7/text': 0.0.40
+
+  '@mark1russell7/splay@0.2.8':
+    dependencies:
+      '@mark1russell7/optional': 1.7.0
 
   '@mark1russell7/ste-lint@0.12.0':
     dependencies:

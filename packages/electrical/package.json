@@ -31,6 +31,7 @@
     "./schema": "./src/schema.ts",
     "./add-on": "./src/add-on.ts",
     "./marks": "./src/marks.ts",
+    "./catalog": "./src/catalog.ts",
     "./form": "./src/form.ts",
     "./sample": "./src/sample.ts",
     "./package.json": "./package.json"
@@ -53,6 +54,7 @@
   },
   "devDependencies": {
     "@mark1russell7/cue": "^2.0.0",
+    "@mark1russell7/splay": "^0.2.8",
     "@types/node": "^26.6.5",
     "@vitest/coverage-v8": "^5.0.3",
     "fast-check": "^4.10.2",
@@ -87,6 +89,11 @@
         "types": "./build/marks.d.ts",
         "import": "./build/marks.js",
         "default": "./build/marks.js"
+      },
+      "./catalog": {
+        "types": "./build/catalog.d.ts",
+        "import": "./build/catalog.js",
+        "default": "./build/catalog.js"
       },
       "./form": {
         "types": "./build/form.d.ts",
