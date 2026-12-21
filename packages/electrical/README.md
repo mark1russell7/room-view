@@ -6,6 +6,18 @@ It is the electrical add-on of [`@mark1russell7/room-view`](../room-view/README.
 
 The package has no browser part. Each function is a plain function, and each formula is a Vex program.
 
+## The layer as a catalog component
+
+The entry `/catalog` has the component record `ELECTRICAL_RECORD` and its mount function `mountElectrical`. It uses `mountScene` of `@mark1russell7/room-view/catalog`.
+
+- The rows are one scene with the layer `electrical/1`, as the shape `room` of the core has it.
+- The plan and the 3D model draw each outlet on its anchor in the room. A feed is a line from its outlet to its placed object.
+- A table lists the outlets, the feeds and the circuits. A circuit shows its load against its limit, with its level.
+- The props are `label`, `view`, `mode`, `kinds` (the kinds of marks to show), `continuousLoad` and `near`.
+- A scene with no electrical layer gives a note. A layer with a wrong form gives an error record: a log record and the event `error`. The room stays.
+- The event `pick` gives `{ record, kind, id }`. The kind of an outlet is `outlet`, and its id is the `id` of the outlet.
+- Each render has a span and two metric points, as the entry `/catalog` of room-view tells.
+
 ## The entries
 
 | Entry | What it has |
@@ -14,6 +26,7 @@ The package has no browser part. Each function is a plain function, and each for
 | `@mark1russell7/electrical/schema` | `electricalSchema`, the schema of a layer in `zod/mini`, `parseElectrical`, and `electricalV1`, the read of the old records. |
 | `@mark1russell7/electrical/add-on` | `electrical`, the add-on value for the contract of the core. |
 | `@mark1russell7/electrical/marks` | `electricalMarks` and `electricalAddOnMarks`: the records of a layer as marks for a viewer. |
+| `@mark1russell7/electrical/catalog` | `ELECTRICAL_RECORD` and `mountElectrical`: the layer on the anchors of a room, as a component of the catalog of splay. |
 | `@mark1russell7/electrical/form` | `ELECTRICAL_FORM`: the form of a layer as data, for the inputs of a page. |
 | `@mark1russell7/electrical/sample` | The samples of the core with an electrical layer, for demos and tests. |
 

@@ -74,6 +74,12 @@ ElectricalMarkKind: build/marks.d.ts#ElectricalMarkKind
 electricalAddOnMarks: build/marks.d.ts#electricalAddOnMarks
 electricalMarks: build/marks.d.ts#electricalMarks
 
+## ./catalog (build/catalog.d.ts): names
+
+ELECTRICAL_RECORD: build/catalog.d.ts#ELECTRICAL_RECORD
+mountElectrical: build/catalog.d.ts#mountElectrical
+readScene: @mark1russell7/room-view/catalog#readScene (external)
+
 ## ./form (build/form.d.ts): names
 
 ELECTRICAL_FORM: build/form.d.ts#ELECTRICAL_FORM
@@ -93,6 +99,12 @@ export declare const electrical: AddOn<ElectricalLayer>;
 
 ### build/add-on.d.ts#electricalAddOn
 export declare function electricalAddOn(options?: LoadOptions): AddOn<ElectricalLayer>;
+
+### build/catalog.d.ts#ELECTRICAL_RECORD
+export declare const ELECTRICAL_RECORD: SceneRecord;
+
+### build/catalog.d.ts#mountElectrical
+export declare function mountElectrical(element: HTMLElement, input: SceneMountInput): SceneMounted;
 
 ### build/form.d.ts#ELECTRICAL_FORM
 export declare const ELECTRICAL_FORM: LayerForm;
