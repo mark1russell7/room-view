@@ -1,0 +1,10 @@
+# @mark1russell7/room-view
+
+## 0.7.6
+
+### Patch Changes
+
+- 5632f54: Add the entry `/catalog` to each package: a component record and a mount function for the catalog of splay.
+  `@mark1russell7/room-view/catalog` has `ROOM_RECORD`, `ROOM_SHAPE`, `mountRoom` and `mountScene`. `@mark1russell7/electrical/catalog` has `ELECTRICAL_RECORD` and `mountElectrical`.
+  Each mount draws the plan as SVG and a table of the data. It loads the 3D model with a dynamic import, and it gives back the graphics memory when the element leaves the screen.
+  Each render has a span and two metric points, and a wrong row gives a log record and an `error` event. Add the entry `/testing` to room-view, with a fake page for the tests of a component.
