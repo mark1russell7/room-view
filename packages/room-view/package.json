@@ -49,6 +49,7 @@
   "dependencies": {
     "@mark1russell7/collections": "^0.11.4",
     "@mark1russell7/layout-contract": "^0.11.4",
+    "@mark1russell7/optional": "^1.8.0",
     "@mark1russell7/quantity": "^0.4.1",
     "@mark1russell7/rigor-statistics": "^0.2.5",
     "@mark1russell7/visuals": "^0.3.3",

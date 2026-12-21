@@ -1,12 +1,10 @@
+import { isRecord } from "@mark1russell7/optional/read";
 import { SCENE_SCHEMA, type Scene } from "../room.ts";
 import type { AddOn } from "../layers.ts";
 import { readRecord } from "../schema.ts";
 
 /** The result of the read of the rows of a component: the scene, or the faults of the rows. */
 export type SceneRead = { readonly ok: true; readonly scene: Scene } | { readonly ok: false; readonly errors: readonly string[] };
-
-/** This function tells if a value is a JSON object. */
-const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> => typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
  * This function reads the rows of a room component: the data of the shape `room`, with one scene in its part `scenes`.
