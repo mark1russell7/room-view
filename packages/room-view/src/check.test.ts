@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { checkRoom, checkScene, FINDING_CODES, type Finding } from "./check.ts";
 import { OPENING_KINDS, ROOM_SCHEMA, SCENE_SCHEMA, WALL_SIDES, type Room, type Scene } from "./room.ts";
@@ -309,8 +309,8 @@ describe("a record with faults", () => {
     objects: fc.array(fc.record({ id, kind: fc.constant("box"), size: fc.tuple(number, number, number), at: point, lift: maybe(number), turn: maybe(number), parent: maybe(id) }), { maxLength: 4 }),
   });
 
-  it("does not stop the checks or the model", () => {
-    fc.assert(
+  it("does not stop the checks or the model", async () => {
+    await fc.assert(
       fc.property(anyScene, (record) => {
         const findings = checkScene(record);
         for (const finding of findings) expect(FINDING_CODES).toContain(finding.code);
@@ -340,7 +340,7 @@ describe("a record with faults", () => {
     for (const corner of solidCorners(solid)) expect(Math.hypot(corner.x - 2, corner.y - 3)).toBeCloseTo(Math.SQRT1_2, 9);
   });
 
-  it("makes each part of a record with no error", () => {
+  it("makes each part of a record with no error", async () => {
     // Lengths on a grid of quarters make records with common ends, lines that cross and parts with the size 0.
     const quarters = (min: number, max: number): fc.Arbitrary<number> => fc.integer({ min, max }).map((steps) => steps / 4);
     const spot = fc.tuple(quarters(-8, 24), quarters(-8, 24));
@@ -359,7 +359,7 @@ describe("a record with faults", () => {
       room: plainRoom,
       objects: each(fc.record({ id, kind: fc.constant("box"), size: fc.tuple(size, size, size), at: spot, lift: maybe(size), turn: maybe(fc.integer({ min: -720, max: 720 })), parent: maybe(id) }), 3),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(plainScene, (record) => {
         const findings = checkScene(record);
         fc.pre(findings.every((finding) => finding.level !== "error"));

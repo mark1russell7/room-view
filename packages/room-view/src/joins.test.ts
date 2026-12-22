@@ -1,5 +1,5 @@
 import { convexOverlap, regionArea, type Ring } from "@mark1russell7/layout-contract";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { wallFrames } from "./frames.ts";
 import { wallFootprints, type JoinOptions, type WallFootprint } from "./joins.ts";
@@ -94,8 +94,8 @@ describe("wallFootprints", () => {
     expect(b!.clear[0]).toBeCloseTo(0.1, 12);
   });
 
-  it("fills a closed outline with no overlap and no hole", () => {
-    fc.assert(
+  it("fills a closed outline with no overlap and no hole", async () => {
+    await fc.assert(
       fc.property(fc.double({ min: 1, max: 20, noNaN: true }), fc.double({ min: 1, max: 20, noNaN: true }), fc.double({ min: 0.05, max: 0.5, noNaN: true }), (w, h, t) => {
         const footprints = footprintsOf(roomOf(rectangle(w, h), t));
         const sum = footprints.reduce((total, footprint) => total + areaOf(footprint.ring), 0);
@@ -219,9 +219,9 @@ describe("wallFootprints", () => {
     expect(mostOverlap(footprints)).toBeLessThan(1e-9);
   });
 
-  it("gives the same areas and the same clear parts after a turn and a move of the plan", () => {
+  it("gives the same areas and the same clear parts after a turn and a move of the plan", async () => {
     const before = footprintsOf(SAMPLE_ROOM);
-    fc.assert(
+    await fc.assert(
       fc.property(fc.double({ min: -Math.PI, max: Math.PI, noNaN: true }), fc.double({ min: -50, max: 50, noNaN: true }), fc.double({ min: -50, max: 50, noNaN: true }), (angle, dx, dy) => {
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);

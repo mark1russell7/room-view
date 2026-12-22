@@ -1,5 +1,5 @@
 import { transformPoint3 } from "@mark1russell7/layout-contract";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Opening, Room, Scene } from "./room.ts";
 import { SAMPLE_ROOM, SAMPLE_SCENE } from "./sample.ts";
@@ -49,8 +49,8 @@ describe("roomSolids", () => {
     expect(new Set(solids.map((solid) => solid.id)).size).toBe(solids.length);
   });
 
-  it("removes the volume of each opening, for each position that is valid", () => {
-    fc.assert(
+  it("removes the volume of each opening, for each position that is valid", async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: 0, max: 1.5, noNaN: true }),
         fc.double({ min: 0.1, max: 1, noNaN: true }),

@@ -1,7 +1,7 @@
 import { sceneSpace, type Anchor, type Scene } from "@mark1russell7/room-view";
 import { layerMarks } from "@mark1russell7/room-view/marks";
 import { checkMarks, type Mark } from "@mark1russell7/visuals/marks";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { electricalAddOn } from "./add-on.ts";
 import type { Circuit, ElectricalLayer, Feed, Outlet } from "./layer.ts";
@@ -322,8 +322,8 @@ describe("the marks of each layer", () => {
     .record({ circuits: some(circuitIds, circuit), outlets: some(outletIds, outlet), feeds: some(feedIds, feed) })
     .map((lists) => ({ schema: "electrical/1" as const, ...lists }));
 
-  it("are correct marks that agree with the states of the circuits", () => {
-    fc.assert(
+  it("are correct marks that agree with the states of the circuits", async () => {
+    await fc.assert(
       fc.property(layers, (layer) => {
         const marks = electricalMarks(layer, space);
         expect(checkMarks(marks)).toEqual([]);

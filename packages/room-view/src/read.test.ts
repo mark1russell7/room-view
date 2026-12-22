@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { markAddOn, oldMarkAddOn } from "./layers.fixture.ts";
 import { SAMPLE_LEVEL, SAMPLE_ROOM, SAMPLE_SCENE, SAMPLE_SURVEY } from "./sample.ts";
@@ -82,8 +82,8 @@ describe("readRecord: a record of version 1 with no old fields", () => {
     expect(readRecord({ ...asV1(SAMPLE_SCENE), room: { ...copy(SAMPLE_ROOM), schema: "room/9" } }).ok).toBe(false);
   });
 
-  it("does not change the record, and a second read of the result gives the same record", () => {
-    fc.assert(
+  it("does not change the record, and a second read of the result gives the same record", async () => {
+    await fc.assert(
       fc.property(fc.constantFrom<unknown>(SAMPLE_ROOM, SAMPLE_SCENE, SAMPLE_SURVEY, SAMPLE_LEVEL), (record) => {
         const value = asV1(record);
         const text = JSON.stringify(value);
