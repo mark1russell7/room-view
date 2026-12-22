@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Anchor } from "./anchors.ts";
 import { checkForm, formLayer, formRecords, readFormRecord, type FormCollection, type FormOutside, type FormRecord, type FormRecords, type LayerForm } from "./form.ts";
@@ -406,7 +406,7 @@ describe("formRecords", () => {
     expect(formRecords(strict, { schema: "pipe/1", lines: [{ id: "cold" }] })).toEqual({ records: { lines: [], taps: [], uses: [] }, more: true });
   });
 
-  it("gives the records of each layer of formLayer again, with no more data", () => {
+  it("gives the records of each layer of formLayer again, with no more data", async () => {
     const id = fc.constantFrom("a", "b", "c", "d", "e", "");
     const value = fc.oneof(id, fc.constantFrom(" x ", "  "), fc.double(), fc.integer({ min: -2, max: 9 }));
     const record = fc.record({
@@ -423,7 +423,7 @@ describe("formRecords", () => {
         ["taps", new Set(["b", "z"])],
       ]),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(records, fc.constantFrom("metric", "imperial"), outside, (given, system, known) => {
         const layer = formLayer(PIPES, given, { system, outside: known });
         const read = formRecords(PIPES, layer, { outside: known });

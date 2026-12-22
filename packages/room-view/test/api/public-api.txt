@@ -636,13 +636,13 @@ export declare function readFormRecord(collection: FormCollection, record: FormR
 export declare function roomGraph(room: Room, options?: RoomGraphOptions): RoomGraph;
 
 ### build/layers.chunk.d.ts#ANCHOR_CODES
-declare const ANCHOR_CODES: readonly ["anchor-not-finite", "anchor-wall", "anchor-object", "anchor-floor", "anchor-range", "anchor-direction", "anchor-in-opening", "anchor-outside"];
+export declare const ANCHOR_CODES: readonly ["anchor-not-finite", "anchor-wall", "anchor-object", "anchor-floor", "anchor-range", "anchor-direction", "anchor-in-opening", "anchor-outside"];
 
 ### build/layers.chunk.d.ts#ANCHOR_SURFACES
-declare const ANCHOR_SURFACES: readonly ["wall", "floor", "ceiling", "object"];
+export declare const ANCHOR_SURFACES: readonly ["wall", "floor", "ceiling", "object"];
 
 ### build/layers.chunk.d.ts#AddOn
-interface AddOn<Layer> {
+export interface AddOn<Layer> {
   readonly schema: string;
   parse(value: unknown): LayerParse<Layer>;
   anchors(layer: Layer): ReadonlyMap<string, Anchor>;
@@ -653,7 +653,7 @@ interface AddOn<Layer> {
 }
 
 ### build/layers.chunk.d.ts#AddOnFault
-interface AddOnFault {
+export interface AddOnFault {
   readonly level: FindingLevel;
   readonly code: string;
   readonly at: string;
@@ -662,19 +662,19 @@ interface AddOnFault {
 }
 
 ### build/layers.chunk.d.ts#AddOnV1
-interface AddOnV1<Layer> {
+export interface AddOnV1<Layer> {
   readonly fields: { readonly [Kind in FileKind | "object"]?: readonly string[] | undefined; };
   read(record: unknown, kind: FileKind): LayerParse<Layer> | undefined;
 }
 
 ### build/layers.chunk.d.ts#Anchor
-type Anchor = WallAnchor | FloorAnchor | CeilingAnchor | ObjectAnchor;
+export type Anchor = WallAnchor | FloorAnchor | CeilingAnchor | ObjectAnchor;
 
 ### build/layers.chunk.d.ts#AnchorCode
-type AnchorCode = (typeof ANCHOR_CODES)[number];
+export type AnchorCode = (typeof ANCHOR_CODES)[number];
 
 ### build/layers.chunk.d.ts#AnchorFault
-interface AnchorFault {
+export interface AnchorFault {
   readonly level: FindingLevel;
   readonly code: AnchorCode;
   readonly message: string;
@@ -682,40 +682,40 @@ interface AnchorFault {
 }
 
 ### build/layers.chunk.d.ts#AnchorFrame
-interface AnchorFrame {
+export interface AnchorFrame {
   readonly at: Point3;
   readonly out: Point3;
 }
 
 ### build/layers.chunk.d.ts#AnchorSurface
-type AnchorSurface = (typeof ANCHOR_SURFACES)[number];
+export type AnchorSurface = (typeof ANCHOR_SURFACES)[number];
 
 ### build/layers.chunk.d.ts#CeilingAnchor
-interface CeilingAnchor {
+export interface CeilingAnchor {
   readonly on: "ceiling";
   readonly at: PlanPoint;
   readonly floor?: string | undefined;
 }
 
 ### build/layers.chunk.d.ts#CheckOptions
-interface CheckOptions {
+export interface CheckOptions {
   readonly joins?: JoinOptions | undefined;
 }
 
 ### build/layers.chunk.d.ts#FILE_KINDS
-declare const FILE_KINDS: readonly ["room", "scene", "survey", "level"];
+export declare const FILE_KINDS: readonly ["room", "scene", "survey", "level"];
 
 ### build/layers.chunk.d.ts#FINDING_CODES
-declare const FINDING_CODES: readonly ["number-not-finite", "number-too-large", "id-duplicate", "size-not-positive", "wall-length", "wall-short", "wall-overlap", "opening-wall", "opening-range", "opening-height", "opening-overlap", "floor-ring", "object-parent", "object-cycle", "object-outside", "object-overlap", "object-in-wall"];
+export declare const FINDING_CODES: readonly ["number-not-finite", "number-too-large", "id-duplicate", "size-not-positive", "wall-length", "wall-short", "wall-overlap", "opening-wall", "opening-range", "opening-height", "opening-overlap", "floor-ring", "object-parent", "object-cycle", "object-outside", "object-overlap", "object-in-wall"];
 
 ### build/layers.chunk.d.ts#FINDING_LEVELS
-declare const FINDING_LEVELS: readonly ["error", "warning"];
+export declare const FINDING_LEVELS: readonly ["error", "warning"];
 
 ### build/layers.chunk.d.ts#FileKind
-type FileKind = (typeof FILE_KINDS)[number];
+export type FileKind = (typeof FILE_KINDS)[number];
 
 ### build/layers.chunk.d.ts#Finding
-interface Finding {
+export interface Finding {
   readonly level: FindingLevel;
   readonly code: FindingCode;
   readonly record: RecordKind;
@@ -725,23 +725,23 @@ interface Finding {
 }
 
 ### build/layers.chunk.d.ts#FindingCode
-type FindingCode = (typeof FINDING_CODES)[number];
+export type FindingCode = (typeof FINDING_CODES)[number];
 
 ### build/layers.chunk.d.ts#FindingLevel
-type FindingLevel = (typeof FINDING_LEVELS)[number];
+export type FindingLevel = (typeof FINDING_LEVELS)[number];
 
 ### build/layers.chunk.d.ts#FloorAnchor
-interface FloorAnchor {
+export interface FloorAnchor {
   readonly on: "floor";
   readonly at: PlanPoint;
   readonly floor?: string | undefined;
 }
 
 ### build/layers.chunk.d.ts#LAYER_CODES
-declare const LAYER_CODES: readonly ["layer-name", "layer-unknown", "layer-form"];
+export declare const LAYER_CODES: readonly ["layer-name", "layer-unknown", "layer-form"];
 
 ### build/layers.chunk.d.ts#LayerFinding
-interface LayerFinding {
+export interface LayerFinding {
   readonly level: FindingLevel;
   readonly code: string;
   readonly layer: string;
@@ -752,7 +752,7 @@ interface LayerFinding {
 }
 
 ### build/layers.chunk.d.ts#LayerParse
-type LayerParse<Layer> = {
+export type LayerParse<Layer> = {
   readonly ok: true;
   readonly layer: Layer;
 } | {
@@ -761,20 +761,20 @@ type LayerParse<Layer> = {
 };
 
 ### build/layers.chunk.d.ts#LayerPart
-interface LayerPart<Layer> {
+export interface LayerPart<Layer> {
   readonly room?: string | undefined;
   readonly layer: Layer;
   readonly name: (id: string) => string;
 }
 
 ### build/layers.chunk.d.ts#LayersMove
-interface LayersMove {
+export interface LayersMove {
   readonly layers: Readonly<Record<string, unknown>>;
   readonly findings: readonly LayerFinding[];
 }
 
 ### build/layers.chunk.d.ts#ObjectAnchor
-interface ObjectAnchor {
+export interface ObjectAnchor {
   readonly on: "object";
   readonly object: string;
   readonly at?: readonly [number, number, number] | undefined;
@@ -782,19 +782,19 @@ interface ObjectAnchor {
 }
 
 ### build/layers.chunk.d.ts#RECORD_KINDS
-declare const RECORD_KINDS: readonly ["room", "wall", "opening", "floor", "object"];
+export declare const RECORD_KINDS: readonly ["room", "wall", "opening", "floor", "object"];
 
 ### build/layers.chunk.d.ts#RecordKind
-type RecordKind = (typeof RECORD_KINDS)[number];
+export type RecordKind = (typeof RECORD_KINDS)[number];
 
 ### build/layers.chunk.d.ts#RoomLayers
-interface RoomLayers {
+export interface RoomLayers {
   readonly room: string;
   readonly layers: Readonly<Record<string, unknown>> | undefined;
 }
 
 ### build/layers.chunk.d.ts#SceneSpace
-interface SceneSpace {
+export interface SceneSpace {
   readonly scene: Scene;
   readonly scale: number;
   readonly wall: (id: string) => WallFrame | undefined;
@@ -804,7 +804,7 @@ interface SceneSpace {
 }
 
 ### build/layers.chunk.d.ts#WallAnchor
-interface WallAnchor {
+export interface WallAnchor {
   readonly on: "wall";
   readonly wall: string;
   readonly face: WallFace;
@@ -813,79 +813,79 @@ interface WallAnchor {
 }
 
 ### build/layers.chunk.d.ts#checkAnchor
-declare function checkAnchor(anchor: Anchor, space: SceneSpace, name?: string): readonly AnchorFault[];
+export declare function checkAnchor(anchor: Anchor, space: SceneSpace, name?: string): readonly AnchorFault[];
 
 ### build/layers.chunk.d.ts#checkLayers
-declare function checkLayers(scene: Scene, addOns: readonly AddOn<unknown>[]): readonly LayerFinding[];
+export declare function checkLayers(scene: Scene, addOns: readonly AddOn<unknown>[]): readonly LayerFinding[];
 
 ### build/layers.chunk.d.ts#checkRoom
-declare function checkRoom(room: Room, options?: CheckOptions): readonly Finding[];
+export declare function checkRoom(room: Room, options?: CheckOptions): readonly Finding[];
 
 ### build/layers.chunk.d.ts#checkScene
-declare function checkScene(scene: Scene, options?: CheckOptions): readonly Finding[];
+export declare function checkScene(scene: Scene, options?: CheckOptions): readonly Finding[];
 
 ### build/layers.chunk.d.ts#joinLayers
-declare function joinLayers(own: Readonly<Record<string, unknown>> | undefined, rooms: readonly RoomLayers[], addOns: readonly AddOn<unknown>[]): LayersMove;
+export declare function joinLayers(own: Readonly<Record<string, unknown>> | undefined, rooms: readonly RoomLayers[], addOns: readonly AddOn<unknown>[]): LayersMove;
 
 ### build/layers.chunk.d.ts#layerPart
-declare function layerPart<Layer>(layer: Layer, room?: string): LayerPart<Layer>;
+export declare function layerPart<Layer>(layer: Layer, room?: string): LayerPart<Layer>;
 
 ### build/layers.chunk.d.ts#moveLayers
-declare function moveLayers(layers: Readonly<Record<string, unknown>> | undefined, addOns: readonly AddOn<unknown>[], move: (anchor: Anchor) => Anchor, room?: string): LayersMove;
+export declare function moveLayers(layers: Readonly<Record<string, unknown>> | undefined, addOns: readonly AddOn<unknown>[], move: (anchor: Anchor) => Anchor, room?: string): LayersMove;
 
 ### build/layers.chunk.d.ts#parseRecordName
-declare function parseRecordName(name: string): {
+export declare function parseRecordName(name: string): {
   readonly kind: string;
   readonly id: string;
 } | undefined;
 
 ### build/layers.chunk.d.ts#readLayer
-declare function readLayer<Layer>(scene: Scene, addOn: AddOn<Layer>): LayerParse<Layer> | undefined;
+export declare function readLayer<Layer>(scene: Scene, addOn: AddOn<Layer>): LayerParse<Layer> | undefined;
 
 ### build/layers.chunk.d.ts#recordName
-declare function recordName(kind: string, id: string): string;
+export declare function recordName(kind: string, id: string): string;
 
 ### build/layers.chunk.d.ts#roomName
-declare function roomName(room: string, id: string): string;
+export declare function roomName(room: string, id: string): string;
 
 ### build/layers.chunk.d.ts#scaleAnchor
-declare function scaleAnchor(anchor: Anchor, factor: number): Anchor;
+export declare function scaleAnchor(anchor: Anchor, factor: number): Anchor;
 
 ### build/layers.chunk.d.ts#sceneSpace
-declare function sceneSpace(scene: Scene): SceneSpace;
+export declare function sceneSpace(scene: Scene): SceneSpace;
 
 ### build/layers.chunk.d.ts#solidRecord
-declare function solidRecord(kind: SolidKind, source: string): string;
+export declare function solidRecord(kind: SolidKind, source: string): string;
 
 ### build/level.chunk.d.ts#CLOSURE_LIMIT
-declare const CLOSURE_LIMIT = .01;
+export declare const CLOSURE_LIMIT = .01;
 
 ### build/level.chunk.d.ts#CONNECTION_FAULTS
-declare const CONNECTION_FAULTS: readonly ["room", "opening", "one-room"];
+export declare const CONNECTION_FAULTS: readonly ["room", "opening", "one-room"];
 
 ### build/level.chunk.d.ts#CONNECTION_TURN_LIMIT
-declare const CONNECTION_TURN_LIMIT = 2;
+export declare const CONNECTION_TURN_LIMIT = 2;
 
 ### build/level.chunk.d.ts#CONNECTION_USES
-declare const CONNECTION_USES: readonly ["place", "check", "none"];
+export declare const CONNECTION_USES: readonly ["place", "check", "none"];
 
 ### build/level.chunk.d.ts#ConnectionEnd
-interface ConnectionEnd {
+export interface ConnectionEnd {
   readonly room: string;
   readonly opening: string;
 }
 
 ### build/level.chunk.d.ts#ConnectionFault
-type ConnectionFault = (typeof CONNECTION_FAULTS)[number];
+export type ConnectionFault = (typeof CONNECTION_FAULTS)[number];
 
 ### build/level.chunk.d.ts#ConnectionUse
-type ConnectionUse = (typeof CONNECTION_USES)[number];
+export type ConnectionUse = (typeof CONNECTION_USES)[number];
 
 ### build/level.chunk.d.ts#LEVEL_SCHEMA
-declare const LEVEL_SCHEMA = "level/2";
+export declare const LEVEL_SCHEMA = "level/2";
 
 ### build/level.chunk.d.ts#Level
-interface Level {
+export interface Level {
   readonly schema: typeof LEVEL_SCHEMA;
   readonly name?: string | undefined;
   readonly unit: LengthUnit;
@@ -895,7 +895,7 @@ interface Level {
 }
 
 ### build/level.chunk.d.ts#LevelConnection
-interface LevelConnection {
+export interface LevelConnection {
   readonly id: string;
   readonly from: ConnectionEnd;
   readonly to: ConnectionEnd;
@@ -903,7 +903,7 @@ interface LevelConnection {
 }
 
 ### build/level.chunk.d.ts#LevelConnectionResult
-interface LevelConnectionResult {
+export interface LevelConnectionResult {
   readonly id: string;
   readonly use: ConnectionUse;
   readonly fault?: ConnectionFault | undefined;
@@ -915,12 +915,12 @@ interface LevelConnectionResult {
 }
 
 ### build/level.chunk.d.ts#LevelOptions
-interface LevelOptions extends SurveyOptions {
+export interface LevelOptions extends SurveyOptions {
   readonly groupGap?: number | undefined;
 }
 
 ### build/level.chunk.d.ts#LevelResult
-interface LevelResult {
+export interface LevelResult {
   readonly room: Room;
   readonly rooms: readonly LevelRoomResult[];
   readonly connections: readonly LevelConnectionResult[];
@@ -930,13 +930,13 @@ interface LevelResult {
 }
 
 ### build/level.chunk.d.ts#LevelRoom
-interface LevelRoom {
+export interface LevelRoom {
   readonly id: string;
   readonly survey: Survey;
 }
 
 ### build/level.chunk.d.ts#LevelRoomResult
-interface LevelRoomResult {
+export interface LevelRoomResult {
   readonly id: string;
   readonly place: RoomPlace;
   readonly group: number;
@@ -945,22 +945,22 @@ interface LevelRoomResult {
 }
 
 ### build/level.chunk.d.ts#ROOM_PLACES
-declare const ROOM_PLACES: readonly ["first", "connection", "apart"];
+export declare const ROOM_PLACES: readonly ["first", "connection", "apart"];
 
 ### build/level.chunk.d.ts#RoomPlace
-type RoomPlace = (typeof ROOM_PLACES)[number];
+export type RoomPlace = (typeof ROOM_PLACES)[number];
 
 ### build/level.chunk.d.ts#SQUARE_TURNS
-declare const SQUARE_TURNS: readonly ["left", "right"];
+export declare const SQUARE_TURNS: readonly ["left", "right"];
 
 ### build/level.chunk.d.ts#SURVEY_FLOOR
-declare const SURVEY_FLOOR = "floor";
+export declare const SURVEY_FLOOR = "floor";
 
 ### build/level.chunk.d.ts#SURVEY_SCHEMA
-declare const SURVEY_SCHEMA = "survey/2";
+export declare const SURVEY_SCHEMA = "survey/2";
 
 ### build/level.chunk.d.ts#Survey
-interface Survey {
+export interface Survey {
   readonly schema: typeof SURVEY_SCHEMA;
   readonly name?: string | undefined;
   readonly unit: LengthUnit;
@@ -976,7 +976,7 @@ interface Survey {
 }
 
 ### build/level.chunk.d.ts#SurveyCheck
-interface SurveyCheck {
+export interface SurveyCheck {
   readonly id: string;
   readonly from: string;
   readonly to: string;
@@ -984,7 +984,7 @@ interface SurveyCheck {
 }
 
 ### build/level.chunk.d.ts#SurveyCheckResult
-interface SurveyCheckResult {
+export interface SurveyCheckResult {
   readonly id: string;
   readonly measured: number;
   readonly model: number | undefined;
@@ -992,7 +992,7 @@ interface SurveyCheckResult {
 }
 
 ### build/level.chunk.d.ts#SurveyClosure
-interface SurveyClosure {
+export interface SurveyClosure {
   readonly gap: number;
   readonly ratio: number;
   readonly turn: number;
@@ -1000,7 +1000,7 @@ interface SurveyClosure {
 }
 
 ### build/level.chunk.d.ts#SurveyFrame
-interface SurveyFrame {
+export interface SurveyFrame {
   readonly face: WallFace;
   readonly start: PlanPoint;
   readonly heading: number;
@@ -1008,7 +1008,7 @@ interface SurveyFrame {
 }
 
 ### build/level.chunk.d.ts#SurveyObject
-interface SurveyObject {
+export interface SurveyObject {
   readonly id: string;
   readonly kind: string;
   readonly name?: string | undefined;
@@ -1023,13 +1023,13 @@ interface SurveyObject {
 }
 
 ### build/level.chunk.d.ts#SurveyOptions
-interface SurveyOptions {
+export interface SurveyOptions {
   readonly limit?: number | undefined;
   readonly addOns?: readonly AddOn<unknown>[] | undefined;
 }
 
 ### build/level.chunk.d.ts#SurveyResult
-interface SurveyResult {
+export interface SurveyResult {
   readonly room: Room;
   readonly corners: readonly PlanPoint[];
   readonly walk: readonly PlanPoint[];
@@ -1042,7 +1042,7 @@ interface SurveyResult {
 }
 
 ### build/level.chunk.d.ts#SurveySide
-interface SurveySide {
+export interface SurveySide {
   readonly id: string;
   readonly length: number;
   readonly turn: SurveyTurn;
@@ -1051,35 +1051,35 @@ interface SurveySide {
 }
 
 ### build/level.chunk.d.ts#SurveyTurn
-type SurveyTurn = (typeof SQUARE_TURNS)[number] | number;
+export type SurveyTurn = (typeof SQUARE_TURNS)[number] | number;
 
 ### build/level.chunk.d.ts#convertSurvey
-declare function convertSurvey(survey: Survey, unit: LengthUnit, addOns?: readonly AddOn<unknown>[]): Survey;
+export declare function convertSurvey(survey: Survey, unit: LengthUnit, addOns?: readonly AddOn<unknown>[]): Survey;
 
 ### build/level.chunk.d.ts#expandLevel
-declare function expandLevel(level: Level, options?: LevelOptions): LevelResult;
+export declare function expandLevel(level: Level, options?: LevelOptions): LevelResult;
 
 ### build/level.chunk.d.ts#expandSurvey
-declare function expandSurvey(survey: Survey, options?: SurveyOptions): SurveyResult;
+export declare function expandSurvey(survey: Survey, options?: SurveyOptions): SurveyResult;
 
 ### build/level.chunk.d.ts#resultScene
-declare function resultScene(result: {
+export declare function resultScene(result: {
   readonly room: Room;
   readonly objects: readonly PlacedObject[];
   readonly layers?: Readonly<Record<string, unknown>> | undefined;
 }): Scene;
 
 ### build/level.chunk.d.ts#surveyAnchor
-declare function surveyAnchor(anchor: Anchor, frame: SurveyFrame): Anchor;
+export declare function surveyAnchor(anchor: Anchor, frame: SurveyFrame): Anchor;
 
 ### build/marks.chunk.d.ts#AddOnMarks
-interface AddOnMarks<Layer> {
+export interface AddOnMarks<Layer> {
   readonly schema: string;
   marks(layer: Layer, space: SceneSpace): readonly Mark[];
 }
 
 ### build/marks.chunk.d.ts#layerMarks
-declare function layerMarks(scene: Scene, addOns: readonly AddOn<unknown>[], marks: readonly AddOnMarks<unknown>[]): readonly Mark[];
+export declare function layerMarks(scene: Scene, addOns: readonly AddOn<unknown>[], marks: readonly AddOnMarks<unknown>[]): readonly Mark[];
 
 ### build/plan-import.d.ts#AreaGate
 export interface AreaGate {
@@ -1372,26 +1372,26 @@ export declare function snapEnds(lines: readonly SheetLine[], reach: number, tou
 export declare function wallPairs(lines: readonly SheetLine[], limits: WallLimits): readonly WallPair[];
 
 ### build/room.chunk.d.ts#Floor
-interface Floor {
+export interface Floor {
   readonly id: string;
   readonly name?: string | undefined;
   readonly ring: Ring;
 }
 
 ### build/room.chunk.d.ts#LARGEST_LENGTH
-declare const LARGEST_LENGTH = 1e6;
+export declare const LARGEST_LENGTH = 1e6;
 
 ### build/room.chunk.d.ts#LENGTH_UNITS
-declare const LENGTH_UNITS: readonly ["m", "cm", "mm", "ft", "in"];
+export declare const LENGTH_UNITS: readonly ["m", "cm", "mm", "ft", "in"];
 
 ### build/room.chunk.d.ts#LengthUnit
-type LengthUnit = (typeof LENGTH_UNITS)[number];
+export type LengthUnit = (typeof LENGTH_UNITS)[number];
 
 ### build/room.chunk.d.ts#OPENING_KINDS
-declare const OPENING_KINDS: readonly ["door", "window", "gap"];
+export declare const OPENING_KINDS: readonly ["door", "window", "gap"];
 
 ### build/room.chunk.d.ts#Opening
-interface Opening {
+export interface Opening {
   readonly id: string;
   readonly wall: string;
   readonly kind: OpeningKind;
@@ -1402,10 +1402,10 @@ interface Opening {
 }
 
 ### build/room.chunk.d.ts#OpeningKind
-type OpeningKind = (typeof OPENING_KINDS)[number];
+export type OpeningKind = (typeof OPENING_KINDS)[number];
 
 ### build/room.chunk.d.ts#PlacedObject
-interface PlacedObject {
+export interface PlacedObject {
   readonly id: string;
   readonly kind: string;
   readonly name?: string | undefined;
@@ -1417,13 +1417,13 @@ interface PlacedObject {
 }
 
 ### build/room.chunk.d.ts#PlanPoint
-type PlanPoint = readonly [number, number];
+export type PlanPoint = readonly [number, number];
 
 ### build/room.chunk.d.ts#ROOM_SCHEMA
-declare const ROOM_SCHEMA = "room/2";
+export declare const ROOM_SCHEMA = "room/2";
 
 ### build/room.chunk.d.ts#Room
-interface Room {
+export interface Room {
   readonly schema: typeof ROOM_SCHEMA;
   readonly name?: string | undefined;
   readonly unit: LengthUnit;
@@ -1435,10 +1435,10 @@ interface Room {
 }
 
 ### build/room.chunk.d.ts#SCENE_SCHEMA
-declare const SCENE_SCHEMA = "scene/2";
+export declare const SCENE_SCHEMA = "scene/2";
 
 ### build/room.chunk.d.ts#Scene
-interface Scene {
+export interface Scene {
   readonly schema: typeof SCENE_SCHEMA;
   readonly name?: string | undefined;
   readonly room: Room;
@@ -1447,13 +1447,13 @@ interface Scene {
 }
 
 ### build/room.chunk.d.ts#WALL_FACES
-declare const WALL_FACES: readonly ["left", "right"];
+export declare const WALL_FACES: readonly ["left", "right"];
 
 ### build/room.chunk.d.ts#WALL_SIDES
-declare const WALL_SIDES: readonly ["center", "left", "right"];
+export declare const WALL_SIDES: readonly ["center", "left", "right"];
 
 ### build/room.chunk.d.ts#Wall
-interface Wall {
+export interface Wall {
   readonly id: string;
   readonly from: PlanPoint;
   readonly to: PlanPoint;
@@ -1463,22 +1463,22 @@ interface Wall {
 }
 
 ### build/room.chunk.d.ts#WallFace
-type WallFace = (typeof WALL_FACES)[number];
+export type WallFace = (typeof WALL_FACES)[number];
 
 ### build/room.chunk.d.ts#WallSide
-type WallSide = (typeof WALL_SIDES)[number];
+export type WallSide = (typeof WALL_SIDES)[number];
 
 ### build/room.chunk.d.ts#isLayerName
-declare function isLayerName(text: string): boolean;
+export declare function isLayerName(text: string): boolean;
 
 ### build/room.chunk.d.ts#lengthsInRange
-declare function lengthsInRange(...meters: readonly number[]): boolean;
+export declare function lengthsInRange(...meters: readonly number[]): boolean;
 
 ### build/room.chunk.d.ts#metersPer
-declare function metersPer(unit: LengthUnit): number;
+export declare function metersPer(unit: LengthUnit): number;
 
 ### build/room.chunk.d.ts#unitsPer
-declare function unitsPer(unit: LengthUnit, other: LengthUnit): number;
+export declare function unitsPer(unit: LengthUnit, other: LengthUnit): number;
 
 ### build/sample.d.ts#SAMPLE_LEVEL
 export declare const SAMPLE_LEVEL: Level;
@@ -1493,7 +1493,7 @@ export declare const SAMPLE_SCENE: Scene;
 export declare const SAMPLE_SURVEY: Survey;
 
 ### build/scene-mount.chunk.d.ts#SCENE_ATTRIBUTES
-declare const SCENE_ATTRIBUTES: {
+export declare const SCENE_ATTRIBUTES: {
   readonly component: "room_view.component";
   readonly cause: "room_view.cause";
   readonly state: "room_view.state";
@@ -1503,25 +1503,25 @@ declare const SCENE_ATTRIBUTES: {
 };
 
 ### build/scene-mount.chunk.d.ts#SCENE_FAULT_MESSAGE
-declare const SCENE_FAULT_MESSAGE = "The room component cannot draw its rows.";
+export declare const SCENE_FAULT_MESSAGE = "The room component cannot draw its rows.";
 
 ### build/scene-mount.chunk.d.ts#SCENE_METRICS
-declare const SCENE_METRICS: {
+export declare const SCENE_METRICS: {
   readonly renders: "room_view.renders";
   readonly duration: "room_view.render.duration";
 };
 
 ### build/scene-mount.chunk.d.ts#SCENE_RENDER_SPAN
-declare const SCENE_RENDER_SPAN = "room_view.render";
+export declare const SCENE_RENDER_SPAN = "room_view.render";
 
 ### build/scene-mount.chunk.d.ts#SCENE_SCOPE
-declare const SCENE_SCOPE = "@mark1russell7/room-view/catalog";
+export declare const SCENE_SCOPE = "@mark1russell7/room-view/catalog";
 
 ### build/scene-mount.chunk.d.ts#SceneAttributes
-type SceneAttributes = Readonly<Record<string, string | number>>;
+export type SceneAttributes = Readonly<Record<string, string | number>>;
 
 ### build/scene-mount.chunk.d.ts#SceneComponent
-interface SceneComponent {
+export interface SceneComponent {
   readonly component: string;
   readonly label: string;
   readonly addOns?: readonly AddOn<unknown>[] | undefined;
@@ -1534,25 +1534,25 @@ interface SceneComponent {
 }
 
 ### build/scene-mount.chunk.d.ts#SceneFault
-interface SceneFault {
+export interface SceneFault {
   readonly code: "rows" | "draw" | "layer" | "no-webgl";
   readonly message: string;
 }
 
 ### build/scene-mount.chunk.d.ts#SceneKit
-interface SceneKit {
+export interface SceneKit {
   readonly createRoomViewer: typeof createRoomViewer;
   readonly LIGHT_THEME: ViewerTheme;
   readonly DARK_THEME: ViewerTheme;
 }
 
 ### build/scene-mount.chunk.d.ts#SceneLogger
-interface SceneLogger {
+export interface SceneLogger {
   warn(message: string, attributes: Readonly<Record<string, string>>): void;
 }
 
 ### build/scene-mount.chunk.d.ts#SceneMountInput
-interface SceneMountInput {
+export interface SceneMountInput {
   readonly props?: SceneProps | null | undefined;
   readonly rows?: unknown;
   readonly emit?: ((event: string, payload?: unknown) => void) | undefined;
@@ -1562,20 +1562,20 @@ interface SceneMountInput {
 }
 
 ### build/scene-mount.chunk.d.ts#SceneMounted
-interface SceneMounted {
+export interface SceneMounted {
   update(rows: unknown, props?: SceneProps | null): void;
   destroy(): void;
 }
 
 ### build/scene-mount.chunk.d.ts#ScenePicked
-interface ScenePicked {
+export interface ScenePicked {
   readonly record: string | null;
   readonly kind: string | null;
   readonly id: string | null;
 }
 
 ### build/scene-mount.chunk.d.ts#SceneProps
-interface SceneProps {
+export interface SceneProps {
   readonly label?: string | undefined;
   readonly view?: ViewName | undefined;
   readonly mode?: "auto" | "plan" | undefined;
@@ -1585,31 +1585,31 @@ interface SceneProps {
 }
 
 ### build/scene-mount.chunk.d.ts#SceneRender
-type SceneRender = (cause: SceneRenderCause, run: () => SceneRenderFacts) => void;
+export type SceneRender = (cause: SceneRenderCause, run: () => SceneRenderFacts) => void;
 
 ### build/scene-mount.chunk.d.ts#SceneRenderCause
-type SceneRenderCause = "create" | "data" | "theme" | "view" | "visible";
+export type SceneRenderCause = "create" | "data" | "theme" | "view" | "visible";
 
 ### build/scene-mount.chunk.d.ts#SceneRenderFacts
-interface SceneRenderFacts {
+export interface SceneRenderFacts {
   readonly state: "ready" | "empty" | "fault";
   readonly marks: number;
 }
 
 ### build/scene-mount.chunk.d.ts#SceneTelemetry
-interface SceneTelemetry {
+export interface SceneTelemetry {
   readonly tracer?: SceneTracer | undefined;
   readonly meter?: SceneMeter | undefined;
 }
 
 ### build/scene-mount.chunk.d.ts#logFault
-declare function logFault(logger: SceneLogger | undefined, component: string, code: string, reason: string): void;
+export declare function logFault(logger: SceneLogger | undefined, component: string, code: string, reason: string): void;
 
 ### build/scene-mount.chunk.d.ts#mountScene
-declare function mountScene(element: HTMLElement, input: SceneMountInput, make: SceneComponent): SceneMounted;
+export declare function mountScene(element: HTMLElement, input: SceneMountInput, make: SceneComponent): SceneMounted;
 
 ### build/scene-mount.chunk.d.ts#renderTelemetry
-declare function renderTelemetry(component: string, telemetry: SceneTelemetry | undefined): SceneRender;
+export declare function renderTelemetry(component: string, telemetry: SceneTelemetry | undefined): SceneRender;
 
 ### build/schema.d.ts#KindRecords
 export interface KindRecords {
@@ -1665,32 +1665,32 @@ export declare const sceneSchema: z.ZodMiniType<Scene>;
 export declare const surveySchema: z.ZodMiniType<Survey>;
 
 ### build/solids.chunk.d.ts#FLOOR_DEPTH
-declare const FLOOR_DEPTH = .1;
+export declare const FLOOR_DEPTH = .1;
 
 ### build/solids.chunk.d.ts#GLASS_THICKNESS
-declare const GLASS_THICKNESS = .02;
+export declare const GLASS_THICKNESS = .02;
 
 ### build/solids.chunk.d.ts#JOIN_TOLERANCE
-declare const JOIN_TOLERANCE = 1e-6;
+export declare const JOIN_TOLERANCE = 1e-6;
 
 ### build/solids.chunk.d.ts#JoinOptions
-interface JoinOptions {
+export interface JoinOptions {
   readonly tolerance?: number | undefined;
   readonly miterLimit?: number | undefined;
 }
 
 ### build/solids.chunk.d.ts#MITER_LIMIT
-declare const MITER_LIMIT = 4;
+export declare const MITER_LIMIT = 4;
 
 ### build/solids.chunk.d.ts#PlacedBox
-interface PlacedBox {
+export interface PlacedBox {
   readonly kind: "box";
   readonly box: Box3;
   readonly transform: Transform3;
 }
 
 ### build/solids.chunk.d.ts#Prism
-interface Prism {
+export interface Prism {
   readonly kind: "prism";
   readonly ring: Ring;
   readonly z: number;
@@ -1698,10 +1698,10 @@ interface Prism {
 }
 
 ### build/solids.chunk.d.ts#SOLID_KINDS
-declare const SOLID_KINDS: readonly ["floor", "wall", "glass", "object"];
+export declare const SOLID_KINDS: readonly ["floor", "wall", "glass", "object"];
 
 ### build/solids.chunk.d.ts#Solid
-interface Solid {
+export interface Solid {
   readonly id: string;
   readonly kind: SolidKind;
   readonly source: string;
@@ -1709,29 +1709,29 @@ interface Solid {
 }
 
 ### build/solids.chunk.d.ts#SolidKind
-type SolidKind = (typeof SOLID_KINDS)[number];
+export type SolidKind = (typeof SOLID_KINDS)[number];
 
 ### build/solids.chunk.d.ts#SolidOptions
-interface SolidOptions {
+export interface SolidOptions {
   readonly floorDepth?: number | undefined;
   readonly joins?: JoinOptions | undefined;
 }
 
 ### build/solids.chunk.d.ts#SolidShape
-type SolidShape = Prism | PlacedBox;
+export type SolidShape = Prism | PlacedBox;
 
 ### build/solids.chunk.d.ts#TO_Y_UP
-declare const TO_Y_UP: Transform3;
+export declare const TO_Y_UP: Transform3;
 
 ### build/solids.chunk.d.ts#WallFootprint
-interface WallFootprint {
+export interface WallFootprint {
   readonly wall: string;
   readonly ring: Ring;
   readonly clear: readonly [number, number];
 }
 
 ### build/solids.chunk.d.ts#WallFrame
-interface WallFrame {
+export interface WallFrame {
   readonly id: string;
   readonly start: Point;
   readonly end: Point;
@@ -1745,37 +1745,37 @@ interface WallFrame {
 }
 
 ### build/solids.chunk.d.ts#boundsOfSolids
-declare function boundsOfSolids(solids: readonly Solid[]): Box3 | undefined;
+export declare function boundsOfSolids(solids: readonly Solid[]): Box3 | undefined;
 
 ### build/solids.chunk.d.ts#objectTransforms
-declare function objectTransforms(scene: Scene): ReadonlyMap<string, Transform3>;
+export declare function objectTransforms(scene: Scene): ReadonlyMap<string, Transform3>;
 
 ### build/solids.chunk.d.ts#roomSolids
-declare function roomSolids(room: Room, options?: SolidOptions): readonly Solid[];
+export declare function roomSolids(room: Room, options?: SolidOptions): readonly Solid[];
 
 ### build/solids.chunk.d.ts#sceneSolids
-declare function sceneSolids(scene: Scene, options?: SolidOptions): readonly Solid[];
+export declare function sceneSolids(scene: Scene, options?: SolidOptions): readonly Solid[];
 
 ### build/solids.chunk.d.ts#solidCorners
-declare function solidCorners(solid: Solid): readonly Point3[];
+export declare function solidCorners(solid: Solid): readonly Point3[];
 
 ### build/solids.chunk.d.ts#solidVolume
-declare function solidVolume(solid: Solid): number;
+export declare function solidVolume(solid: Solid): number;
 
 ### build/solids.chunk.d.ts#wallFootprints
-declare function wallFootprints(frames: readonly WallFrame[], options?: JoinOptions): readonly WallFootprint[];
+export declare function wallFootprints(frames: readonly WallFrame[], options?: JoinOptions): readonly WallFootprint[];
 
 ### build/solids.chunk.d.ts#wallFrames
-declare function wallFrames(room: Room): readonly WallFrame[];
+export declare function wallFrames(room: Room): readonly WallFrame[];
 
 ### build/solids.chunk.d.ts#wallHasOutline
-declare function wallHasOutline(frame: WallFrame): boolean;
+export declare function wallHasOutline(frame: WallFrame): boolean;
 
 ### build/solids.chunk.d.ts#wallPoint
-declare function wallPoint(frame: WallFrame, along: number, across: number): Point;
+export declare function wallPoint(frame: WallFrame, along: number, across: number): Point;
 
 ### build/solids.chunk.d.ts#wallTransform
-declare function wallTransform(frame: WallFrame): Transform3;
+export declare function wallTransform(frame: WallFrame): Transform3;
 
 ### build/testing.d.ts#FakeElement
 export declare class FakeElement extends Tracked {
@@ -1882,13 +1882,13 @@ export declare function fakeTelemetry(): {
 };
 
 ### build/three.chunk.d.ts#DARK_THEME
-declare const DARK_THEME: ViewerTheme;
+export declare const DARK_THEME: ViewerTheme;
 
 ### build/three.chunk.d.ts#LIGHT_THEME
-declare const LIGHT_THEME: ViewerTheme;
+export declare const LIGHT_THEME: ViewerTheme;
 
 ### build/three.chunk.d.ts#RoomViewer
-interface RoomViewer {
+export interface RoomViewer {
   readonly canvas: HTMLCanvasElement;
   setScene(scene: Scene, marks?: readonly Mark[]): void;
   setTheme(theme: ViewerTheme): void;
@@ -1900,7 +1900,7 @@ interface RoomViewer {
 }
 
 ### build/three.chunk.d.ts#RoomViewerOptions
-interface RoomViewerOptions {
+export interface RoomViewerOptions {
   readonly scene: Scene;
   readonly theme?: ViewerTheme | undefined;
   readonly solids?: SolidOptions | undefined;
@@ -1912,28 +1912,28 @@ interface RoomViewerOptions {
 }
 
 ### build/three.chunk.d.ts#SolidPlacement
-interface SolidPlacement {
+export interface SolidPlacement {
   readonly geometry: BufferGeometry;
   readonly position: Point3;
   readonly rotation: Rotation3;
 }
 
 ### build/three.chunk.d.ts#ViewName
-type ViewName = "home" | "top";
+export type ViewName = "home" | "top";
 
 ### build/three.chunk.d.ts#ViewerPick
-interface ViewerPick extends ViewerRecord {
+export interface ViewerPick extends ViewerRecord {
   readonly solid: string;
 }
 
 ### build/three.chunk.d.ts#ViewerRecord
-interface ViewerRecord {
+export interface ViewerRecord {
   readonly kind: SolidKind;
   readonly source: string;
 }
 
 ### build/three.chunk.d.ts#ViewerTheme
-interface ViewerTheme {
+export interface ViewerTheme {
   readonly edge: string;
   readonly accent: string;
   readonly floor: string;
@@ -1951,7 +1951,7 @@ interface ViewerTheme {
 }
 
 ### build/three.chunk.d.ts#createRoomViewer
-declare function createRoomViewer(container: HTMLElement, options: RoomViewerOptions): RoomViewer | undefined;
+export declare function createRoomViewer(container: HTMLElement, options: RoomViewerOptions): RoomViewer | undefined;
 
 ### build/three.chunk.d.ts#solidGeometry
-declare function solidGeometry(solid: Solid): SolidPlacement;
+export declare function solidGeometry(solid: Solid): SolidPlacement;

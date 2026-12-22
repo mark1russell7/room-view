@@ -189,7 +189,7 @@ export declare function outletAnchors(layer: ElectricalLayer): ReadonlyMap<strin
 export declare function withOutletAnchors(layer: ElectricalLayer, anchors: ReadonlyMap<string, Anchor>): ElectricalLayer;
 
 ### build/layer.chunk.d.ts#Circuit
-interface Circuit {
+export interface Circuit {
   readonly id: string;
   readonly name?: string | undefined;
   readonly breaker?: number | undefined;
@@ -199,10 +199,10 @@ interface Circuit {
 }
 
 ### build/layer.chunk.d.ts#ELECTRICAL_SCHEMA
-declare const ELECTRICAL_SCHEMA = "electrical/1";
+export declare const ELECTRICAL_SCHEMA = "electrical/1";
 
 ### build/layer.chunk.d.ts#ElectricalLayer
-interface ElectricalLayer {
+export interface ElectricalLayer {
   readonly schema: typeof ELECTRICAL_SCHEMA;
   readonly outlets?: readonly Outlet[] | undefined;
   readonly circuits?: readonly Circuit[] | undefined;
@@ -210,7 +210,7 @@ interface ElectricalLayer {
 }
 
 ### build/layer.chunk.d.ts#Feed
-interface Feed {
+export interface Feed {
   readonly id: string;
   readonly object: string;
   readonly outlet: string;
@@ -218,7 +218,7 @@ interface Feed {
 }
 
 ### build/layer.chunk.d.ts#Outlet
-interface Outlet {
+export interface Outlet {
   readonly id: string;
   readonly anchor: Anchor;
   readonly circuit?: string | undefined;
@@ -264,28 +264,28 @@ export declare const electricalV1: AddOnV1<ElectricalLayer>;
 export declare function parseElectrical(value: unknown): LayerParse<ElectricalLayer>;
 
 ### build/states.chunk.d.ts#CIRCUIT_CURRENT
-declare const CIRCUIT_CURRENT: Expr;
+export declare const CIRCUIT_CURRENT: Expr;
 
 ### build/states.chunk.d.ts#CIRCUIT_LEVEL
-declare const CIRCUIT_LEVEL: Expr;
+export declare const CIRCUIT_LEVEL: Expr;
 
 ### build/states.chunk.d.ts#CIRCUIT_LIMIT
-declare const CIRCUIT_LIMIT: Expr;
+export declare const CIRCUIT_LIMIT: Expr;
 
 ### build/states.chunk.d.ts#CIRCUIT_LOAD
-declare const CIRCUIT_LOAD: Expr;
+export declare const CIRCUIT_LOAD: Expr;
 
 ### build/states.chunk.d.ts#CIRCUIT_LOADS
-declare const CIRCUIT_LOADS: Axis;
+export declare const CIRCUIT_LOADS: Axis;
 
 ### build/states.chunk.d.ts#CIRCUIT_RATIO
-declare const CIRCUIT_RATIO: Expr;
+export declare const CIRCUIT_RATIO: Expr;
 
 ### build/states.chunk.d.ts#CONTINUOUS_LOAD
-declare const CONTINUOUS_LOAD = "continuousLoad";
+export declare const CONTINUOUS_LOAD = "continuousLoad";
 
 ### build/states.chunk.d.ts#CircuitState
-interface CircuitState {
+export interface CircuitState {
   readonly circuit: string;
   readonly watts: number;
   readonly limit?: number | undefined;
@@ -298,70 +298,70 @@ interface CircuitState {
 }
 
 ### build/states.chunk.d.ts#DEFAULT_CONTINUOUS_LOAD
-declare const DEFAULT_CONTINUOUS_LOAD = .8;
+export declare const DEFAULT_CONTINUOUS_LOAD = .8;
 
 ### build/states.chunk.d.ts#DEFAULT_NEAR_LOAD
-declare const DEFAULT_NEAR_LOAD = .8;
+export declare const DEFAULT_NEAR_LOAD = .8;
 
 ### build/states.chunk.d.ts#KNOWN_LOADS
-declare const KNOWN_LOADS: Expr;
+export declare const KNOWN_LOADS: Expr;
 
 ### build/states.chunk.d.ts#LIMITS_DIFFER
-declare const LIMITS_DIFFER: Expr;
+export declare const LIMITS_DIFFER: Expr;
 
 ### build/states.chunk.d.ts#LOAD_LEVELS
-declare const LOAD_LEVELS: readonly ["unknown", "ok", "near", "over"];
+export declare const LOAD_LEVELS: readonly ["unknown", "ok", "near", "over"];
 
 ### build/states.chunk.d.ts#LoadLevel
-type LoadLevel = (typeof LOAD_LEVELS)[number];
+export type LoadLevel = (typeof LOAD_LEVELS)[number];
 
 ### build/states.chunk.d.ts#LoadOptions
-interface LoadOptions {
+export interface LoadOptions {
   readonly continuousLoad?: number | undefined;
   readonly near?: number | undefined;
 }
 
 ### build/states.chunk.d.ts#MISSING_LOADS
-declare const MISSING_LOADS: Expr;
+export declare const MISSING_LOADS: Expr;
 
 ### build/states.chunk.d.ts#NEAR_LOAD
-declare const NEAR_LOAD = "nearLoad";
+export declare const NEAR_LOAD = "nearLoad";
 
 ### build/states.chunk.d.ts#NODE_KINDS
-declare const NODE_KINDS: readonly ["circuit", "outlet", "feed", "other"];
+export declare const NODE_KINDS: readonly ["circuit", "outlet", "feed", "other"];
 
 ### build/states.chunk.d.ts#NodeKind
-type NodeKind = (typeof NODE_KINDS)[number];
+export type NodeKind = (typeof NODE_KINDS)[number];
 
 ### build/states.chunk.d.ts#RATED_LIMIT
-declare const RATED_LIMIT: Expr;
+export declare const RATED_LIMIT: Expr;
 
 ### build/states.chunk.d.ts#circuitStates
-declare function circuitStates(layer: ElectricalLayer, options?: LoadOptions): readonly CircuitState[];
+export declare function circuitStates(layer: ElectricalLayer, options?: LoadOptions): readonly CircuitState[];
 
 ### build/states.chunk.d.ts#electricalSpace
-declare function electricalSpace(layer: ElectricalLayer): Space;
+export declare function electricalSpace(layer: ElectricalLayer): Space;
 
 ### build/states.chunk.d.ts#evaluateCircuit
-declare function evaluateCircuit(program: Expr, tree: Space, circuit: string, options?: LoadOptions): Result<unknown>;
+export declare function evaluateCircuit(program: Expr, tree: Space, circuit: string, options?: LoadOptions): Result<unknown>;
 
 ### build/states.chunk.d.ts#loadCurrent
-declare function loadCurrent(load: Expr, voltage: Expr): Expr;
+export declare function loadCurrent(load: Expr, voltage: Expr): Expr;
 
 ### build/states.chunk.d.ts#loadRatio
-declare function loadRatio(load: Expr, limit: Expr): Expr;
+export declare function loadRatio(load: Expr, limit: Expr): Expr;
 
 ### build/states.chunk.d.ts#loadVars
-declare function loadVars(options?: LoadOptions): Readonly<Record<string, number>>;
+export declare function loadVars(options?: LoadOptions): Readonly<Record<string, number>>;
 
 ### build/states.chunk.d.ts#nodeKey
-declare function nodeKey(kind: NodeKind, id: string): string;
+export declare function nodeKey(kind: NodeKind, id: string): string;
 
 ### build/states.chunk.d.ts#outletLevels
-declare function outletLevels(layer: ElectricalLayer, options?: LoadOptions): ReadonlyMap<string, LoadLevel>;
+export declare function outletLevels(layer: ElectricalLayer, options?: LoadOptions): ReadonlyMap<string, LoadLevel>;
 
 ### build/states.chunk.d.ts#ratedLimit
-declare function ratedLimit(voltage: Expr, breaker: Expr, part?: Expr): Expr;
+export declare function ratedLimit(voltage: Expr, breaker: Expr, part?: Expr): Expr;
 
 ### build/states.chunk.d.ts#ratioLevel
-declare function ratioLevel(ratio: Expr, near?: Expr): Expr;
+export declare function ratioLevel(ratio: Expr, near?: Expr): Expr;

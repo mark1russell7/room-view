@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Anchor } from "./anchors.ts";
 import { checkRoom, checkScene } from "./check.ts";
@@ -406,8 +406,8 @@ const sidesArbitrary = fc
   .map((list) => list.map((side, index): SurveySide => ({ id: `s${index}`, ...side })));
 
 describe("expandSurvey, the laws", () => {
-  it("gives finite numbers for each survey, and a closed room for each closed walk", () => {
-    fc.assert(
+  it("gives finite numbers for each survey, and a closed room for each closed walk", async () => {
+    await fc.assert(
       fc.property(sidesArbitrary, fc.option(fc.double(), { nil: undefined }), fc.constantFrom("m", "mm", "ft"), (list, heading, unit) => {
         const result = expandSurvey(survey(list, { unit, heading }));
         for (const value of numbersOf(result)) expect(Number.isFinite(value)).toBe(true);
@@ -425,9 +425,9 @@ describe("expandSurvey, the laws", () => {
     );
   });
 
-  it("closes each rectangle, in the two directions of the walk and with each first side", () => {
+  it("closes each rectangle, in the two directions of the walk and with each first side", async () => {
     const length = fc.double({ min: 0.5, max: 50, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(length, length, fc.boolean(), fc.double({ min: -360, max: 360, noNaN: true }), (width, depth, toLeft, heading) => {
         const turn = toLeft ? "left" : "right";
         const result = expandSurvey(survey(sides([width, depth, width, depth], [turn, turn, turn, turn]), { heading }));
@@ -439,11 +439,11 @@ describe("expandSurvey, the laws", () => {
     );
   });
 
-  it("gives the same room at two times the size for two times each length", () => {
+  it("gives the same room at two times the size for two times each length", async () => {
     const length = fc.double({ min: 0.5, max: 50, noNaN: true });
     const turn = fc.oneof(fc.constantFrom<SurveyTurn>("left", "right"), fc.double({ min: -180, max: 180, noNaN: true }));
     const list = fc.array(fc.record({ length, turn }), { minLength: 1, maxLength: 10 });
-    fc.assert(
+    await fc.assert(
       fc.property(list, (records) => {
         const small = expandSurvey(survey(records.map((side, index) => ({ id: `s${index}`, ...side }))));
         const large = expandSurvey(survey(records.map((side, index) => ({ id: `s${index}`, length: side.length * 2, turn: side.turn }))));
@@ -775,8 +775,8 @@ describe("expandSurvey, the laws of the objects", () => {
   const part = fc.double({ min: 0, max: 1, noNaN: true });
   const heading = fc.double({ min: -360, max: 360, noNaN: true });
 
-  it("puts each object at its measurements from its side, for each rectangle, each direction and each heading", () => {
-    fc.assert(
+  it("puts each object at its measurements from its side, for each rectangle, each direction and each heading", async () => {
+    await fc.assert(
       fc.property(length, length, fc.boolean(), heading, fc.nat({ max: 3 }), fc.tuple(part, part, part, part, part), (width, depth, toLeft, turned, side, [p1, p2, p3, p4, p5]) => {
         const turn = toLeft ? "left" : "right";
         const lengths = [width, depth, width, depth];
@@ -794,8 +794,8 @@ describe("expandSurvey, the laws of the objects", () => {
     );
   });
 
-  it("puts each object on a holder at its measurements from the holder", () => {
-    fc.assert(
+  it("puts each object on a holder at its measurements from the holder", async () => {
+    await fc.assert(
       fc.property(length, length, fc.boolean(), heading, fc.nat({ max: 3 }), fc.tuple(part, part, part, part), fc.option(part, { nil: undefined }), (width, depth, toLeft, turned, side, [p1, p2, p3, p4], lift) => {
         const turn = toLeft ? "left" : "right";
         const holder = box("holder", { wall: `s${side}`, offset: 0.3, width: 1.2, depth: 0.9, height: 0.7, gap: 0.2, lift: 0.1 });
@@ -811,7 +811,7 @@ describe("expandSurvey, the laws of the objects", () => {
     );
   });
 
-  it("gives finite numbers for the objects of each survey", () => {
+  it("gives finite numbers for the objects of each survey", async () => {
     const value = fc.oneof(fc.double(), fc.double({ min: -5, max: 5, noNaN: true }));
     const name = fc.constantFrom("s0", "s1", "s2", "s9", "a", "b", "c");
     const object = fc.record({
@@ -825,7 +825,7 @@ describe("expandSurvey, the laws of the objects", () => {
       gap: fc.option(value, { nil: undefined }),
       lift: fc.option(value, { nil: undefined }),
     });
-    fc.assert(
+    await fc.assert(
       fc.property(sidesArbitrary, fc.array(object, { maxLength: 6 }), (list, objects) => {
         const given = objects.map((item): SurveyObject => ({ kind: "desk", ...item }));
         const result = expandSurvey(survey(list, { objects: given }));
@@ -1049,9 +1049,9 @@ describe("convertSurvey, the layers of a survey", () => {
 });
 
 describe("the laws of the layers of a survey", () => {
-  it("puts a mark on a side at the place of an opening with the same offset, on the face in the room, for each survey", () => {
+  it("puts a mark on a side at the place of an opening with the same offset, on the face in the room, for each survey", async () => {
     const length = fc.double({ min: 0, max: 100, noNaN: true });
-    fc.assert(
+    await fc.assert(
       fc.property(sidesArbitrary, fc.nat({ max: 12 }), length, length, fc.option(fc.double(), { nil: undefined }), (list, index, offset, height, heading) => {
         const wall = `s${index}`;
         const layer = marks({ on: "wall", wall, face: "left", offset, height });
@@ -1065,14 +1065,14 @@ describe("the laws of the layers of a survey", () => {
     );
   });
 
-  it("puts a point of the floor at its place in the plan, for each start and each heading", () => {
+  it("puts a point of the floor at its place in the plan, for each start and each heading", async () => {
     const turn = fc.oneof(fc.constantFrom<SurveyTurn>("left", "right"), fc.double({ min: -180, max: 180, noNaN: true }));
     const list = fc
       .array(fc.record({ length: fc.double({ min: 0.5, max: 50, noNaN: true }), turn }), { minLength: 1, maxLength: 8 })
       .map((items) => items.map((item, index): SurveySide => ({ id: `s${index}`, ...item })));
     const place = fc.double({ min: -100, max: 100, noNaN: true });
     const heading = fc.oneof(fc.constantFrom(0, 90, 180, 270), fc.double({ min: -360, max: 360, noNaN: true }));
-    fc.assert(
+    await fc.assert(
       fc.property(list, place, place, heading, (items, x, y, angle) => {
         // The points of the walk with no place are points in the space of the survey.
         const points = expandSurvey(survey(items)).walk;

@@ -1,6 +1,6 @@
 import { transformPoint3, type Point3 } from "@mark1russell7/layout-contract";
 import { viewAxes } from "@mark1russell7/visuals";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { TO_Y_UP } from "../solids.ts";
 import { HOME_VIEW, TOP_VIEW, toRoom, toViewer } from "./view.ts";
@@ -11,8 +11,8 @@ const coordinate = fc.double({ min: -50, max: 50, noNaN: true });
 const anyPoint = fc.record({ x: coordinate, y: coordinate, z: coordinate });
 
 describe("toViewer and toRoom", () => {
-  it("are the rotation TO_Y_UP and its inverse", () => {
-    fc.assert(
+  it("are the rotation TO_Y_UP and its inverse", async () => {
+    await fc.assert(
       fc.property(anyPoint, (point) => {
         expect(toViewer(point)).toEqual(close(transformPoint3(TO_Y_UP, point)));
         expect(toRoom(toViewer(point))).toEqual(close(point));

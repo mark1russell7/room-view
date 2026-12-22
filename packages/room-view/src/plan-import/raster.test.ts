@@ -1,5 +1,5 @@
 import { regionArea } from "@mark1russell7/layout-contract";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { gridOf, labelRegions, regionOutline, ringCells, stampLines } from "./raster.ts";
 
@@ -40,8 +40,8 @@ describe("regionOutline", () => {
     expect(regionArea({ kind: "polygon", points: ring })).toBe(room.cells);
   });
 
-  it("gives a ring with the area of the cells for each region with no hole", () => {
-    fc.assert(
+  it("gives a ring with the area of the cells for each region with no hole", async () => {
+    await fc.assert(
       fc.property(fc.array(fc.array(fc.boolean(), { minLength: 6, maxLength: 6 }), { minLength: 6, maxLength: 6 }), (marks) => {
         const { grid, barrier } = picture(marks.map((row) => row.map((mark) => (mark ? "#" : ".")).join("")));
         const { regions, labels } = labelRegions(grid, barrier);

@@ -1,5 +1,5 @@
 import { checkForm, formLayer, formRecords, type Anchor, type FormRecord, type FormRecords } from "@mark1russell7/room-view";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { ELECTRICAL_FORM } from "./form.ts";
 import { ELECTRICAL_SCHEMA } from "./layer.ts";
@@ -104,7 +104,7 @@ describe("ELECTRICAL_FORM", () => {
     expect(formRecords(ELECTRICAL_FORM, zero)).toEqual({ records: { circuits: [{ id: "kitchen", values: {} }], outlets: [], feeds: [] }, more: true });
   });
 
-  it("gives, for each set of records, a layer that the schema reads and that gives its records again", () => {
+  it("gives, for each set of records, a layer that the schema reads and that gives its records again", async () => {
     const id = fc.constantFrom("a", "b", "c", "d", "e", "");
     const value = fc.oneof(id, fc.constantFrom(" Kitchen ", "  "), fc.double(), fc.integer({ min: -2, max: 30 }));
     const record = fc.record({
@@ -113,7 +113,7 @@ describe("ELECTRICAL_FORM", () => {
       values: fc.dictionary(fc.constantFrom("name", "breaker", "voltage", "circuit", "object", "outlet", "watts", "limit"), value),
     });
     const records = fc.record({ circuits: fc.array(record, { maxLength: 4 }), outlets: fc.array(record, { maxLength: 4 }), feeds: fc.array(record, { maxLength: 4 }) });
-    fc.assert(
+    await fc.assert(
       fc.property(records, fc.constantFrom("metric", "imperial"), (given, system) => {
         const layer = formLayer(ELECTRICAL_FORM, given, { system });
         expect(parseElectrical(layer)).toEqual({ ok: true, layer });

@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { SAMPLE_SCENE } from "../sample.ts";
 import { FakePage, type FakeElement } from "./fake-page.ts";
@@ -236,9 +236,9 @@ describe("mountScene", () => {
 });
 
 describe("the table and the plan of any objects", () => {
-  it("has one row in the table and one solid in the plan for each placed object, and destroy leaves nothing", () => {
+  it("has one row in the table and one solid in the plan for each placed object, and destroy leaves nothing", async () => {
     const object = fc.record({ kind: fc.constantFrom("desk", "sofa", "rack"), x: fc.integer({ min: 1, max: 50 }).map((n) => n / 10), y: fc.integer({ min: 1, max: 40 }).map((n) => n / 10) });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(object, { maxLength: 8 }), (list) => {
         const objects = list.map((each, index) => ({ id: `o${String(index)}`, kind: each.kind, size: [0.4, 0.4, 0.4] as const, at: [each.x, each.y] as const }));
         const page = new FakePage();

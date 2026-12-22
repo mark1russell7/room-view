@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Anchor } from "./anchors.ts";
 import { checkRoom, checkScene } from "./check.ts";
@@ -522,11 +522,11 @@ describe("expandLevel, the laws", () => {
     return survey(sides([width, depth, width, depth], [turn, turn, turn, turn]), { openings: [door("d", `s${wall}`, at * (length - 0.8), 0.8)] });
   }
 
-  it("puts the two openings of a connection opposite, for each wall, each direction of the walk and each angle of the first room", () => {
+  it("puts the two openings of a connection opposite, for each wall, each direction of the walk and each angle of the first room", async () => {
     const room = fc.tuple(size, size, fc.boolean(), wallOf, part);
     const heading = fc.oneof(fc.constantFrom(0, 90, 180, 270), fc.double({ min: -360, max: 360, noNaN: true }));
     const thickness = fc.option(fc.double({ min: 0.05, max: 0.6, noNaN: true }), { nil: undefined });
-    fc.assert(
+    await fc.assert(
       fc.property(room, room, heading, thickness, (first, second, angle, depth) => {
         const result = expandLevel(
           level(
@@ -549,9 +549,9 @@ describe("expandLevel, the laws", () => {
     );
   });
 
-  it("gives the same place for each `start` and each `heading` of the survey of a room with a connection", () => {
+  it("gives the same place for each `start` and each `heading` of the survey of a room with a connection", async () => {
     const expected = expandLevel(TWO).rooms[1]?.survey;
-    fc.assert(
+    await fc.assert(
       fc.property(fc.double(), fc.double(), fc.double(), (x, y, heading) => {
         const moved = expandLevel(withB({ ...B, start: [x, y], heading })).rooms[1]?.survey;
         expect(moved?.start).toEqual(expected?.start);
@@ -560,9 +560,9 @@ describe("expandLevel, the laws", () => {
     );
   });
 
-  it("gives finite numbers for values that are not possible", () => {
+  it("gives finite numbers for values that are not possible", async () => {
     const any = fc.double();
-    fc.assert(
+    await fc.assert(
       fc.property(any, any, any, any, any, any, (x, y, heading, thickness, groupGap, offset) => {
         const first = { ...A, start: [x, y] as const, heading };
         const second = survey(sides([3, 3, 3, 3], LEFT4), { heading, openings: [door("d", "s3", offset)] });
@@ -812,11 +812,11 @@ describe("expandLevel, the layers of a level", () => {
     expect(JSON.stringify(record)).toBe(text);
   });
 
-  it("puts a mark of a room on the face in the room, in the unit of the level, for each room and each unit", () => {
+  it("puts a mark of a room on the face in the room, in the unit of the level, for each room and each unit", async () => {
     const size = fc.double({ min: 2, max: 12, noNaN: true });
     const part = fc.double({ min: 0, max: 1, noNaN: true });
     const unit = fc.constantFrom("m", "ft", "cm");
-    fc.assert(
+    await fc.assert(
       fc.property(size, size, fc.boolean(), fc.integer({ min: 0, max: 3 }), part, part, unit, unit, (width, depth, toLeft, index, along, up, own, of) => {
         const turn = toLeft ? "left" : "right";
         const wall = `s${index}`;
