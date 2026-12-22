@@ -347,8 +347,8 @@ importers:
         specifier: ^0.9.2
         version: 0.9.9
       '@mark1russell7/text':
-        specifier: ^0.0.42
-        version: 0.0.42
+        specifier: ^0.0.43
+        version: 0.0.43
       '@mark1russell7/visuals':
         specifier: ^0.3.3
         version: 0.3.12(three@0.187.0)(zod@4.6.7)
@@ -815,8 +815,8 @@ packages:
     resolution: {integrity: sha512-YwqEX0rKmUx0FZxwn3iXZ1N9VLdpnnix8VTYAaRowHGalpP39bYttUARkUDxWepuI3tN6kmUa2IUwLfz5lXO2g==}
     engines: {node: '>=22.12'}
 
-  '@mark1russell7/text@0.0.42':
-    resolution: {integrity: sha512-VO4PGXW40stPQjp3L6EPGRc55CNdzTLKutxUnxacunzkba/eA5J1WL9SxGXSLEbYaUv5ZA93o/gqxi3L+VhtFQ==}
+  '@mark1russell7/text@0.0.43':
+    resolution: {integrity: sha512-S40DLoVykNVrHJKg+04EfYmDmQHGb+5C1k0Y0mF7uwuyf0M9q5jFEAsiWeU57DWJXm/mZvHM9nUMIP+372/qUw==}
     engines: {node: '>=22.12'}
 
   '@mark1russell7/typeset@0.5.3':
@@ -2295,7 +2295,7 @@ snapshots:
 
   '@mark1russell7/text@0.0.40': {}
 
-  '@mark1russell7/text@0.0.42': {}
+  '@mark1russell7/text@0.0.43': {}
 
   '@mark1russell7/typeset@0.5.3(zod@4.6.7)':
     dependencies:
