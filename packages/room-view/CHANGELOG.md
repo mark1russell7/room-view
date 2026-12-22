@@ -1,5 +1,11 @@
 # @mark1russell7/room-view
 
+## 0.7.7
+
+### Patch Changes
+
+- b251544: The package comes from a build with newer versions of the build tools. Its API does not change.
+
 ## 0.7.6
 
 ### Patch Changes

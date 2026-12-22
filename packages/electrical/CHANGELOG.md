@@ -1,5 +1,13 @@
 # @mark1russell7/electrical
 
+## 0.4.14
+
+### Patch Changes
+
+- b251544: The package comes from a build with newer versions of the build tools. Its API does not change.
+- Updated dependencies [b251544]
+  - @mark1russell7/room-view@0.7.7
+
 ## 0.4.13
 
 ### Patch Changes
