@@ -228,7 +228,7 @@ importers:
   packages/electrical:
     dependencies:
       '@mark1russell7/room-view':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../room-view
       '@mark1russell7/vex':
         specifier: ^0.19.1
