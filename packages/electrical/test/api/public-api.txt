@@ -6,126 +6,220 @@
 
 ## . (build/index.d.ts): names
 
-CIRCUIT_CURRENT: build/states.chunk.d.ts#CIRCUIT_CURRENT
-CIRCUIT_LEVEL: build/states.chunk.d.ts#CIRCUIT_LEVEL
-CIRCUIT_LIMIT: build/states.chunk.d.ts#CIRCUIT_LIMIT
-CIRCUIT_LOAD: build/states.chunk.d.ts#CIRCUIT_LOAD
-CIRCUIT_LOADS: build/states.chunk.d.ts#CIRCUIT_LOADS
-CIRCUIT_RATIO: build/states.chunk.d.ts#CIRCUIT_RATIO
-CONTINUOUS_LOAD: build/states.chunk.d.ts#CONTINUOUS_LOAD
-Circuit: build/layer.chunk.d.ts#Circuit
-CircuitState: build/states.chunk.d.ts#CircuitState
-DEFAULT_CONTINUOUS_LOAD: build/states.chunk.d.ts#DEFAULT_CONTINUOUS_LOAD
-DEFAULT_NEAR_LOAD: build/states.chunk.d.ts#DEFAULT_NEAR_LOAD
-ELECTRICAL_CODES: build/index.d.ts#ELECTRICAL_CODES
-ELECTRICAL_SCHEMA: build/layer.chunk.d.ts#ELECTRICAL_SCHEMA
-ElectricalCode: build/index.d.ts#ElectricalCode
-ElectricalFault: build/index.d.ts#ElectricalFault
-ElectricalLayer: build/layer.chunk.d.ts#ElectricalLayer
-Feed: build/layer.chunk.d.ts#Feed
-KNOWN_LOADS: build/states.chunk.d.ts#KNOWN_LOADS
-LIMITS_DIFFER: build/states.chunk.d.ts#LIMITS_DIFFER
-LOAD_LEVELS: build/states.chunk.d.ts#LOAD_LEVELS
-LevelV1: build/index.d.ts#LevelV1
-LoadLevel: build/states.chunk.d.ts#LoadLevel
-LoadOptions: build/states.chunk.d.ts#LoadOptions
-MISSING_LOADS: build/states.chunk.d.ts#MISSING_LOADS
-NEAR_LOAD: build/states.chunk.d.ts#NEAR_LOAD
-NODE_KINDS: build/states.chunk.d.ts#NODE_KINDS
-NodeKind: build/states.chunk.d.ts#NodeKind
-Outlet: build/layer.chunk.d.ts#Outlet
-RATED_LIMIT: build/states.chunk.d.ts#RATED_LIMIT
-SceneV1: build/index.d.ts#SceneV1
-SurveyV1: build/index.d.ts#SurveyV1
-checkElectrical: build/index.d.ts#checkElectrical
-circuitStates: build/states.chunk.d.ts#circuitStates
-electricalSpace: build/states.chunk.d.ts#electricalSpace
-evaluateCircuit: build/states.chunk.d.ts#evaluateCircuit
-fromLevelV1: build/index.d.ts#fromLevelV1
-fromSceneV1: build/index.d.ts#fromSceneV1
-fromSurveyV1: build/index.d.ts#fromSurveyV1
-joinElectrical: build/index.d.ts#joinElectrical
-loadCurrent: build/states.chunk.d.ts#loadCurrent
-loadRatio: build/states.chunk.d.ts#loadRatio
-loadVars: build/states.chunk.d.ts#loadVars
-nodeKey: build/states.chunk.d.ts#nodeKey
-outletAnchors: build/index.d.ts#outletAnchors
-outletLevels: build/states.chunk.d.ts#outletLevels
-ratedLimit: build/states.chunk.d.ts#ratedLimit
-ratioLevel: build/states.chunk.d.ts#ratioLevel
-withOutletAnchors: build/index.d.ts#withOutletAnchors
+CIRCUIT_CURRENT: .#CIRCUIT_CURRENT
+CIRCUIT_LEVEL: .#CIRCUIT_LEVEL
+CIRCUIT_LIMIT: .#CIRCUIT_LIMIT
+CIRCUIT_LOAD: .#CIRCUIT_LOAD
+CIRCUIT_LOADS: .#CIRCUIT_LOADS
+CIRCUIT_RATIO: .#CIRCUIT_RATIO
+CONTINUOUS_LOAD: .#CONTINUOUS_LOAD
+Circuit: .#Circuit
+CircuitState: .#CircuitState
+DEFAULT_CONTINUOUS_LOAD: .#DEFAULT_CONTINUOUS_LOAD
+DEFAULT_NEAR_LOAD: .#DEFAULT_NEAR_LOAD
+ELECTRICAL_CODES: .#ELECTRICAL_CODES
+ELECTRICAL_SCHEMA: .#ELECTRICAL_SCHEMA
+ElectricalCode: .#ElectricalCode
+ElectricalFault: .#ElectricalFault
+ElectricalLayer: .#ElectricalLayer
+Feed: .#Feed
+KNOWN_LOADS: .#KNOWN_LOADS
+LIMITS_DIFFER: .#LIMITS_DIFFER
+LOAD_LEVELS: .#LOAD_LEVELS
+LevelV1: .#LevelV1
+LoadLevel: .#LoadLevel
+LoadOptions: .#LoadOptions
+MISSING_LOADS: .#MISSING_LOADS
+NEAR_LOAD: .#NEAR_LOAD
+NODE_KINDS: .#NODE_KINDS
+NodeKind: .#NodeKind
+Outlet: .#Outlet
+RATED_LIMIT: .#RATED_LIMIT
+SceneV1: .#SceneV1
+SurveyV1: .#SurveyV1
+checkElectrical: .#checkElectrical
+circuitStates: .#circuitStates
+electricalSpace: .#electricalSpace
+evaluateCircuit: .#evaluateCircuit
+fromLevelV1: .#fromLevelV1
+fromSceneV1: .#fromSceneV1
+fromSurveyV1: .#fromSurveyV1
+joinElectrical: .#joinElectrical
+loadCurrent: .#loadCurrent
+loadRatio: .#loadRatio
+loadVars: .#loadVars
+nodeKey: .#nodeKey
+outletAnchors: .#outletAnchors
+outletLevels: .#outletLevels
+ratedLimit: .#ratedLimit
+ratioLevel: .#ratioLevel
+withOutletAnchors: .#withOutletAnchors
 
 ## ./schema (build/schema.d.ts): names
 
-electricalSchema: build/schema.d.ts#electricalSchema
-electricalV1: build/schema.d.ts#electricalV1
-parseElectrical: build/schema.d.ts#parseElectrical
+electricalSchema: ./schema#electricalSchema
+electricalV1: ./schema#electricalV1
+parseElectrical: ./schema#parseElectrical
 
 ## ./add-on (build/add-on.d.ts): names
 
-electrical: build/add-on.d.ts#electrical
-electricalAddOn: build/add-on.d.ts#electricalAddOn
+electrical: ./add-on#electrical
+electricalAddOn: ./add-on#electricalAddOn
 
 ## ./marks (build/marks.d.ts): names
 
-ELECTRICAL_MARK_KINDS: build/marks.d.ts#ELECTRICAL_MARK_KINDS
-ELECTRICAL_METER_UNIT: build/marks.d.ts#ELECTRICAL_METER_UNIT
-ElectricalMarkKind: build/marks.d.ts#ElectricalMarkKind
-electricalAddOnMarks: build/marks.d.ts#electricalAddOnMarks
-electricalMarks: build/marks.d.ts#electricalMarks
+ELECTRICAL_MARK_KINDS: ./marks#ELECTRICAL_MARK_KINDS
+ELECTRICAL_METER_UNIT: ./marks#ELECTRICAL_METER_UNIT
+ElectricalMarkKind: ./marks#ElectricalMarkKind
+electricalAddOnMarks: ./marks#electricalAddOnMarks
+electricalMarks: ./marks#electricalMarks
 
 ## ./catalog (build/catalog.d.ts): names
 
-ELECTRICAL_RECORD: build/catalog.d.ts#ELECTRICAL_RECORD
-mountElectrical: build/catalog.d.ts#mountElectrical
+ELECTRICAL_RECORD: ./catalog#ELECTRICAL_RECORD
+mountElectrical: ./catalog#mountElectrical
 readScene: @mark1russell7/room-view/catalog#readScene (external)
 
 ## ./form (build/form.d.ts): names
 
-ELECTRICAL_FORM: build/form.d.ts#ELECTRICAL_FORM
+ELECTRICAL_FORM: ./form#ELECTRICAL_FORM
 
 ## ./sample (build/sample.d.ts): names
 
-SAMPLE_ELECTRICAL_LEVEL: build/sample.d.ts#SAMPLE_ELECTRICAL_LEVEL
-SAMPLE_ELECTRICAL_SCENE: build/sample.d.ts#SAMPLE_ELECTRICAL_SCENE
-SAMPLE_ELECTRICAL_SURVEY: build/sample.d.ts#SAMPLE_ELECTRICAL_SURVEY
-SAMPLE_SCENE_LAYER: build/sample.d.ts#SAMPLE_SCENE_LAYER
-SAMPLE_SURVEY_LAYER: build/sample.d.ts#SAMPLE_SURVEY_LAYER
+SAMPLE_ELECTRICAL_LEVEL: ./sample#SAMPLE_ELECTRICAL_LEVEL
+SAMPLE_ELECTRICAL_SCENE: ./sample#SAMPLE_ELECTRICAL_SCENE
+SAMPLE_ELECTRICAL_SURVEY: ./sample#SAMPLE_ELECTRICAL_SURVEY
+SAMPLE_SCENE_LAYER: ./sample#SAMPLE_SCENE_LAYER
+SAMPLE_SURVEY_LAYER: ./sample#SAMPLE_SURVEY_LAYER
 
 ## Declarations
 
-### build/add-on.d.ts#electrical
-export declare const electrical: AddOn<ElectricalLayer>;
+### .#CIRCUIT_CURRENT
+export declare const CIRCUIT_CURRENT: Expr;
 
-### build/add-on.d.ts#electricalAddOn
-export declare function electricalAddOn(options?: LoadOptions): AddOn<ElectricalLayer>;
+### .#CIRCUIT_LEVEL
+export declare const CIRCUIT_LEVEL: Expr;
 
-### build/catalog.d.ts#ELECTRICAL_RECORD
-export declare const ELECTRICAL_RECORD: SceneRecord;
+### .#CIRCUIT_LIMIT
+export declare const CIRCUIT_LIMIT: Expr;
 
-### build/catalog.d.ts#mountElectrical
-export declare function mountElectrical(element: HTMLElement, input: SceneMountInput): SceneMounted;
+### .#CIRCUIT_LOAD
+export declare const CIRCUIT_LOAD: Expr;
 
-### build/form.d.ts#ELECTRICAL_FORM
-export declare const ELECTRICAL_FORM: LayerForm;
+### .#CIRCUIT_LOADS
+export declare const CIRCUIT_LOADS: Axis;
 
-### build/index.d.ts#ELECTRICAL_CODES
+### .#CIRCUIT_RATIO
+export declare const CIRCUIT_RATIO: Expr;
+
+### .#CONTINUOUS_LOAD
+export declare const CONTINUOUS_LOAD = "continuousLoad";
+
+### .#Circuit
+export interface Circuit {
+  readonly id: string;
+  readonly name?: string | undefined;
+  readonly breaker?: number | undefined;
+  readonly voltage?: number | undefined;
+  readonly limit?: number | undefined;
+  readonly otherLoad?: number | undefined;
+}
+
+### .#CircuitState
+export interface CircuitState {
+  readonly circuit: string;
+  readonly watts: number;
+  readonly limit?: number | undefined;
+  readonly ratio?: number | undefined;
+  readonly level: LoadLevel;
+  readonly missing: readonly string[];
+  readonly outlets: readonly string[];
+  readonly feeds: readonly string[];
+  readonly objects: readonly string[];
+}
+
+### .#DEFAULT_CONTINUOUS_LOAD
+export declare const DEFAULT_CONTINUOUS_LOAD = .8;
+
+### .#DEFAULT_NEAR_LOAD
+export declare const DEFAULT_NEAR_LOAD = .8;
+
+### .#ELECTRICAL_CODES
 export declare const ELECTRICAL_CODES: readonly ["id-duplicate", "outlet-circuit", "feed-outlet", "feed-object", "feed-watts", "circuit-number", "circuit-no-limit", "circuit-limits", "circuit-over"];
 
-### build/index.d.ts#ElectricalCode
+### .#ELECTRICAL_SCHEMA
+export declare const ELECTRICAL_SCHEMA = "electrical/1";
+
+### .#ElectricalCode
 export type ElectricalCode = (typeof ELECTRICAL_CODES)[number];
 
-### build/index.d.ts#ElectricalFault
+### .#ElectricalFault
 export interface ElectricalFault extends AddOnFault {
   readonly code: ElectricalCode;
 }
 
-### build/index.d.ts#LevelV1
+### .#ElectricalLayer
+export interface ElectricalLayer {
+  readonly schema: typeof ELECTRICAL_SCHEMA;
+  readonly outlets?: readonly Outlet[] | undefined;
+  readonly circuits?: readonly Circuit[] | undefined;
+  readonly feeds?: readonly Feed[] | undefined;
+}
+
+### .#Feed
+export interface Feed {
+  readonly id: string;
+  readonly object: string;
+  readonly outlet: string;
+  readonly watts?: number | undefined;
+}
+
+### .#KNOWN_LOADS
+export declare const KNOWN_LOADS: Expr;
+
+### .#LIMITS_DIFFER
+export declare const LIMITS_DIFFER: Expr;
+
+### .#LOAD_LEVELS
+export declare const LOAD_LEVELS: readonly ["unknown", "ok", "near", "over"];
+
+### .#LevelV1
 export interface LevelV1 {
   readonly circuits?: SceneV1["room"]["circuits"];
 }
 
-### build/index.d.ts#SceneV1
+### .#LoadLevel
+export type LoadLevel = (typeof LOAD_LEVELS)[number];
+
+### .#LoadOptions
+export interface LoadOptions {
+  readonly continuousLoad?: number | undefined;
+  readonly near?: number | undefined;
+}
+
+### .#MISSING_LOADS
+export declare const MISSING_LOADS: Expr;
+
+### .#NEAR_LOAD
+export declare const NEAR_LOAD = "nearLoad";
+
+### .#NODE_KINDS
+export declare const NODE_KINDS: readonly ["circuit", "outlet", "feed", "other"];
+
+### .#NodeKind
+export type NodeKind = (typeof NODE_KINDS)[number];
+
+### .#Outlet
+export interface Outlet {
+  readonly id: string;
+  readonly anchor: Anchor;
+  readonly circuit?: string | undefined;
+}
+
+### .#RATED_LIMIT
+export declare const RATED_LIMIT: Expr;
+
+### .#SceneV1
 export interface SceneV1 {
   readonly room: {
     readonly outlets?: readonly {
@@ -154,7 +248,7 @@ export interface SceneV1 {
   }[] | undefined;
 }
 
-### build/index.d.ts#SurveyV1
+### .#SurveyV1
 export interface SurveyV1 {
   readonly outlets?: readonly {
     readonly id: string;
@@ -167,201 +261,107 @@ export interface SurveyV1 {
   readonly objects?: SceneV1["objects"];
 }
 
-### build/index.d.ts#checkElectrical
+### .#checkElectrical
 export declare function checkElectrical(layer: ElectricalLayer, space: SceneSpace, options?: LoadOptions): readonly ElectricalFault[];
 
-### build/index.d.ts#fromLevelV1
-export declare function fromLevelV1(level: LevelV1): ElectricalLayer;
-
-### build/index.d.ts#fromSceneV1
-export declare function fromSceneV1(scene: SceneV1): ElectricalLayer;
-
-### build/index.d.ts#fromSurveyV1
-export declare function fromSurveyV1(survey: SurveyV1): ElectricalLayer;
-
-### build/index.d.ts#joinElectrical
-export declare function joinElectrical(parts: readonly LayerPart<ElectricalLayer>[]): ElectricalLayer;
-
-### build/index.d.ts#outletAnchors
-export declare function outletAnchors(layer: ElectricalLayer): ReadonlyMap<string, Anchor>;
-
-### build/index.d.ts#withOutletAnchors
-export declare function withOutletAnchors(layer: ElectricalLayer, anchors: ReadonlyMap<string, Anchor>): ElectricalLayer;
-
-### build/layer.chunk.d.ts#Circuit
-export interface Circuit {
-  readonly id: string;
-  readonly name?: string | undefined;
-  readonly breaker?: number | undefined;
-  readonly voltage?: number | undefined;
-  readonly limit?: number | undefined;
-  readonly otherLoad?: number | undefined;
-}
-
-### build/layer.chunk.d.ts#ELECTRICAL_SCHEMA
-export declare const ELECTRICAL_SCHEMA = "electrical/1";
-
-### build/layer.chunk.d.ts#ElectricalLayer
-export interface ElectricalLayer {
-  readonly schema: typeof ELECTRICAL_SCHEMA;
-  readonly outlets?: readonly Outlet[] | undefined;
-  readonly circuits?: readonly Circuit[] | undefined;
-  readonly feeds?: readonly Feed[] | undefined;
-}
-
-### build/layer.chunk.d.ts#Feed
-export interface Feed {
-  readonly id: string;
-  readonly object: string;
-  readonly outlet: string;
-  readonly watts?: number | undefined;
-}
-
-### build/layer.chunk.d.ts#Outlet
-export interface Outlet {
-  readonly id: string;
-  readonly anchor: Anchor;
-  readonly circuit?: string | undefined;
-}
-
-### build/marks.d.ts#ELECTRICAL_MARK_KINDS
-export declare const ELECTRICAL_MARK_KINDS: readonly ["outlet", "feed", "circuit"];
-
-### build/marks.d.ts#ELECTRICAL_METER_UNIT
-export declare const ELECTRICAL_METER_UNIT = "W";
-
-### build/marks.d.ts#ElectricalMarkKind
-export type ElectricalMarkKind = (typeof ELECTRICAL_MARK_KINDS)[number];
-
-### build/marks.d.ts#electricalAddOnMarks
-export declare function electricalAddOnMarks(options?: LoadOptions): AddOnMarks<ElectricalLayer>;
-
-### build/marks.d.ts#electricalMarks
-export declare function electricalMarks(layer: ElectricalLayer, space: SceneSpace, options?: LoadOptions): readonly Mark[];
-
-### build/sample.d.ts#SAMPLE_ELECTRICAL_LEVEL
-export declare const SAMPLE_ELECTRICAL_LEVEL: Level;
-
-### build/sample.d.ts#SAMPLE_ELECTRICAL_SCENE
-export declare const SAMPLE_ELECTRICAL_SCENE: Scene;
-
-### build/sample.d.ts#SAMPLE_ELECTRICAL_SURVEY
-export declare const SAMPLE_ELECTRICAL_SURVEY: Survey;
-
-### build/sample.d.ts#SAMPLE_SCENE_LAYER
-export declare const SAMPLE_SCENE_LAYER: ElectricalLayer;
-
-### build/sample.d.ts#SAMPLE_SURVEY_LAYER
-export declare const SAMPLE_SURVEY_LAYER: ElectricalLayer;
-
-### build/schema.d.ts#electricalSchema
-export declare const electricalSchema: z.ZodMiniType<ElectricalLayer>;
-
-### build/schema.d.ts#electricalV1
-export declare const electricalV1: AddOnV1<ElectricalLayer>;
-
-### build/schema.d.ts#parseElectrical
-export declare function parseElectrical(value: unknown): LayerParse<ElectricalLayer>;
-
-### build/states.chunk.d.ts#CIRCUIT_CURRENT
-export declare const CIRCUIT_CURRENT: Expr;
-
-### build/states.chunk.d.ts#CIRCUIT_LEVEL
-export declare const CIRCUIT_LEVEL: Expr;
-
-### build/states.chunk.d.ts#CIRCUIT_LIMIT
-export declare const CIRCUIT_LIMIT: Expr;
-
-### build/states.chunk.d.ts#CIRCUIT_LOAD
-export declare const CIRCUIT_LOAD: Expr;
-
-### build/states.chunk.d.ts#CIRCUIT_LOADS
-export declare const CIRCUIT_LOADS: Axis;
-
-### build/states.chunk.d.ts#CIRCUIT_RATIO
-export declare const CIRCUIT_RATIO: Expr;
-
-### build/states.chunk.d.ts#CONTINUOUS_LOAD
-export declare const CONTINUOUS_LOAD = "continuousLoad";
-
-### build/states.chunk.d.ts#CircuitState
-export interface CircuitState {
-  readonly circuit: string;
-  readonly watts: number;
-  readonly limit?: number | undefined;
-  readonly ratio?: number | undefined;
-  readonly level: LoadLevel;
-  readonly missing: readonly string[];
-  readonly outlets: readonly string[];
-  readonly feeds: readonly string[];
-  readonly objects: readonly string[];
-}
-
-### build/states.chunk.d.ts#DEFAULT_CONTINUOUS_LOAD
-export declare const DEFAULT_CONTINUOUS_LOAD = .8;
-
-### build/states.chunk.d.ts#DEFAULT_NEAR_LOAD
-export declare const DEFAULT_NEAR_LOAD = .8;
-
-### build/states.chunk.d.ts#KNOWN_LOADS
-export declare const KNOWN_LOADS: Expr;
-
-### build/states.chunk.d.ts#LIMITS_DIFFER
-export declare const LIMITS_DIFFER: Expr;
-
-### build/states.chunk.d.ts#LOAD_LEVELS
-export declare const LOAD_LEVELS: readonly ["unknown", "ok", "near", "over"];
-
-### build/states.chunk.d.ts#LoadLevel
-export type LoadLevel = (typeof LOAD_LEVELS)[number];
-
-### build/states.chunk.d.ts#LoadOptions
-export interface LoadOptions {
-  readonly continuousLoad?: number | undefined;
-  readonly near?: number | undefined;
-}
-
-### build/states.chunk.d.ts#MISSING_LOADS
-export declare const MISSING_LOADS: Expr;
-
-### build/states.chunk.d.ts#NEAR_LOAD
-export declare const NEAR_LOAD = "nearLoad";
-
-### build/states.chunk.d.ts#NODE_KINDS
-export declare const NODE_KINDS: readonly ["circuit", "outlet", "feed", "other"];
-
-### build/states.chunk.d.ts#NodeKind
-export type NodeKind = (typeof NODE_KINDS)[number];
-
-### build/states.chunk.d.ts#RATED_LIMIT
-export declare const RATED_LIMIT: Expr;
-
-### build/states.chunk.d.ts#circuitStates
+### .#circuitStates
 export declare function circuitStates(layer: ElectricalLayer, options?: LoadOptions): readonly CircuitState[];
 
-### build/states.chunk.d.ts#electricalSpace
+### .#electricalSpace
 export declare function electricalSpace(layer: ElectricalLayer): Space;
 
-### build/states.chunk.d.ts#evaluateCircuit
+### .#evaluateCircuit
 export declare function evaluateCircuit(program: Expr, tree: Space, circuit: string, options?: LoadOptions): Result<unknown>;
 
-### build/states.chunk.d.ts#loadCurrent
+### .#fromLevelV1
+export declare function fromLevelV1(level: LevelV1): ElectricalLayer;
+
+### .#fromSceneV1
+export declare function fromSceneV1(scene: SceneV1): ElectricalLayer;
+
+### .#fromSurveyV1
+export declare function fromSurveyV1(survey: SurveyV1): ElectricalLayer;
+
+### .#joinElectrical
+export declare function joinElectrical(parts: readonly LayerPart<ElectricalLayer>[]): ElectricalLayer;
+
+### .#loadCurrent
 export declare function loadCurrent(load: Expr, voltage: Expr): Expr;
 
-### build/states.chunk.d.ts#loadRatio
+### .#loadRatio
 export declare function loadRatio(load: Expr, limit: Expr): Expr;
 
-### build/states.chunk.d.ts#loadVars
+### .#loadVars
 export declare function loadVars(options?: LoadOptions): Readonly<Record<string, number>>;
 
-### build/states.chunk.d.ts#nodeKey
+### .#nodeKey
 export declare function nodeKey(kind: NodeKind, id: string): string;
 
-### build/states.chunk.d.ts#outletLevels
+### .#outletAnchors
+export declare function outletAnchors(layer: ElectricalLayer): ReadonlyMap<string, Anchor>;
+
+### .#outletLevels
 export declare function outletLevels(layer: ElectricalLayer, options?: LoadOptions): ReadonlyMap<string, LoadLevel>;
 
-### build/states.chunk.d.ts#ratedLimit
+### .#ratedLimit
 export declare function ratedLimit(voltage: Expr, breaker: Expr, part?: Expr): Expr;
 
-### build/states.chunk.d.ts#ratioLevel
+### .#ratioLevel
 export declare function ratioLevel(ratio: Expr, near?: Expr): Expr;
+
+### .#withOutletAnchors
+export declare function withOutletAnchors(layer: ElectricalLayer, anchors: ReadonlyMap<string, Anchor>): ElectricalLayer;
+
+### ./add-on#electrical
+export declare const electrical: AddOn<ElectricalLayer>;
+
+### ./add-on#electricalAddOn
+export declare function electricalAddOn(options?: LoadOptions): AddOn<ElectricalLayer>;
+
+### ./catalog#ELECTRICAL_RECORD
+export declare const ELECTRICAL_RECORD: SceneRecord;
+
+### ./catalog#mountElectrical
+export declare function mountElectrical(element: HTMLElement, input: SceneMountInput): SceneMounted;
+
+### ./form#ELECTRICAL_FORM
+export declare const ELECTRICAL_FORM: LayerForm;
+
+### ./marks#ELECTRICAL_MARK_KINDS
+export declare const ELECTRICAL_MARK_KINDS: readonly ["outlet", "feed", "circuit"];
+
+### ./marks#ELECTRICAL_METER_UNIT
+export declare const ELECTRICAL_METER_UNIT = "W";
+
+### ./marks#ElectricalMarkKind
+export type ElectricalMarkKind = (typeof ELECTRICAL_MARK_KINDS)[number];
+
+### ./marks#electricalAddOnMarks
+export declare function electricalAddOnMarks(options?: LoadOptions): AddOnMarks<ElectricalLayer>;
+
+### ./marks#electricalMarks
+export declare function electricalMarks(layer: ElectricalLayer, space: SceneSpace, options?: LoadOptions): readonly Mark[];
+
+### ./sample#SAMPLE_ELECTRICAL_LEVEL
+export declare const SAMPLE_ELECTRICAL_LEVEL: Level;
+
+### ./sample#SAMPLE_ELECTRICAL_SCENE
+export declare const SAMPLE_ELECTRICAL_SCENE: Scene;
+
+### ./sample#SAMPLE_ELECTRICAL_SURVEY
+export declare const SAMPLE_ELECTRICAL_SURVEY: Survey;
+
+### ./sample#SAMPLE_SCENE_LAYER
+export declare const SAMPLE_SCENE_LAYER: ElectricalLayer;
+
+### ./sample#SAMPLE_SURVEY_LAYER
+export declare const SAMPLE_SURVEY_LAYER: ElectricalLayer;
+
+### ./schema#electricalSchema
+export declare const electricalSchema: z.ZodMiniType<ElectricalLayer>;
+
+### ./schema#electricalV1
+export declare const electricalV1: AddOnV1<ElectricalLayer>;
+
+### ./schema#parseElectrical
+export declare function parseElectrical(value: unknown): LayerParse<ElectricalLayer>;
