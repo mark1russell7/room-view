@@ -48,6 +48,15 @@ describe("floorExposure", () => {
     expect(exposure.get("c00")!.depth).toBe(0);
   });
 
+  it("gives the same exposure after a move of the plan along one axis, and for the other direction of each outline", () => {
+    // The move is not the same along x and y, so a point with its two numbers in the wrong order gives another depth.
+    const moved: Room = { ...block, floors: block.floors!.map((floor) => ({ ...floor, ring: floor.ring.map(([x, y]) => [x + 40, y] as const).reverse() })) };
+    for (const item of floorExposure(moved)) {
+      expect(item.outer, item.floor).toBeCloseTo(exposure.get(item.floor)!.outer, 6);
+      expect(item.depth, item.floor).toBeCloseTo(exposure.get(item.floor)!.depth, 6);
+    }
+  });
+
   it("gives the wall on a court to the floors around the court, and no exposure to the court", () => {
     const open = new Map(floorExposure(block, { outside: ["c11"] }).map((item) => [item.floor, item]));
     expect(open.has("c11")).toBe(false);
