@@ -1,3 +1,4 @@
+import { ringDistance, signedArea } from "@mark1russell7/layout-contract";
 import { floorLocator, floorShapes, type FloorShape } from "./floors.ts";
 import type { PlanPoint, Room } from "./room.ts";
 import { metersPer } from "./units.ts";
@@ -112,7 +113,7 @@ export function floorExposure(room: Room, options: FloorExposureOptions = {}): F
       let depth = Infinity;
       for (const item of near) {
         if (item.bound >= depth) break;
-        depth = Math.min(depth, ringDistance(floor.ring, item.point));
+        depth = Math.min(depth, ringDistance({ x: item.point[0], y: item.point[1] }, floor.ring));
       }
       return { floor: floor.id, outer: 0, depth };
     });
@@ -263,28 +264,4 @@ function outlineWalker(ring: readonly PlanPoint[]): { length: number; corners: n
     return [xa + (xb - xa) * t, ya + (yb - ya) * t];
   };
   return { length, corners, point };
-}
-
-/** This function gives the signed area of a ring. It is positive for a counterclockwise ring. */
-function signedArea(ring: readonly PlanPoint[]): number {
-  let sum = 0;
-  ring.forEach(([xa, ya], index) => {
-    const [xb, yb] = ring[(index + 1) % ring.length]!;
-    sum += xa * yb - xb * ya;
-  });
-  return sum / 2;
-}
-
-/** This function gives the least distance from a point to the edges of a ring. */
-function ringDistance(ring: readonly PlanPoint[], [x, y]: PlanPoint): number {
-  let best = Infinity;
-  ring.forEach(([xa, ya], index) => {
-    const [xb, yb] = ring[(index + 1) % ring.length]!;
-    const dx = xb - xa;
-    const dy = yb - ya;
-    const length = dx * dx + dy * dy;
-    const t = length === 0 ? 0 : Math.max(0, Math.min(1, ((x - xa) * dx + (y - ya) * dy) / length));
-    best = Math.min(best, Math.hypot(x - (xa + t * dx), y - (ya + t * dy)));
-  });
-  return best;
 }
