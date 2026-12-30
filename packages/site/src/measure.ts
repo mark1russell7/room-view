@@ -369,7 +369,7 @@ function featureItem(item: PlacedFeature): HTMLLIElement {
     const length = h("span", { class: "length", "data-of": field });
     lengthFields(length, feature[field], `${title}, ${words.toLowerCase()}`, usual === undefined ? undefined : typedOf(usual, draft.mode));
     if (field !== "offset") return h("div", { class: "field" }, h("span", { class: "field-name" }, words), length);
-    const swap = h("button", { class: "swap", type: "button", "data-action": "swap", "aria-label": `Measure ${name} from the other corner of its wall` }, "Use the other corner");
+    const swap = h("button", { class: "swap", type: "button", "data-action": "swap", "aria-label": `Use the other corner of the wall for ${name}` }, "Use the other corner");
     return h("div", { class: "field" }, h("span", { class: "field-name" }, words, swap), length);
   });
   const note = h("p", { class: "feature-note" });
@@ -627,7 +627,7 @@ function objectItem(item: ListedObject, listed: readonly ListedObject[]): HTMLLI
   const given = object.name.trim() === "" ? null : h("span", { class: "object-given" }, object.name.trim());
   const swap = h(
     "button",
-    { class: "swap", type: "button", "data-action": "swap-object", "aria-label": `Measure ${words} from the other ${held ? "edge" : "corner"}` },
+    { class: "swap", type: "button", "data-action": "swap-object", "aria-label": `Use the other ${held ? "edge" : "corner"} for ${words}` },
     held ? "Use the other edge" : "Use the other corner",
   );
   const nameInput = h("input", { class: "text-field", type: "text", "data-part": "name", "aria-label": `Name of ${words}`, placeholder: kindName(object.kind), autocomplete: "off" });
