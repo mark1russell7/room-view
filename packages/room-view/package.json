@@ -64,7 +64,7 @@
     }
   },
   "devDependencies": {
-    "@mark1russell7/cue": "^8.0.0",
+    "@mark1russell7/cue": "^9.0.0",
     "@mark1russell7/rigor-testkit": "^0.3.14",
     "@mark1russell7/splay": "^0.2.8",
     "@types/node": "^26.6.5",
