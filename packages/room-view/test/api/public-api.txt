@@ -309,6 +309,81 @@ readWallLines: ./import#readWallLines
 snapEnds: ./import#snapEnds
 wallPairs: ./import#wallPairs
 
+## Names: form 2
+
+Box3: @mark1russell7/layout-contract#Box3
+BufferGeometry: three#BufferGeometry
+CellGrid: @mark1russell7/layout-contract#CellGrid
+Level in ./three#ViewerTheme: @mark1russell7/visuals/marks#Level
+Mark in ./marks#AddOnMarks: @mark1russell7/visuals/marks#Mark
+Mark in ./marks#layerMarks: @mark1russell7/visuals/marks#Mark
+Mark in ./three#RoomViewer: @mark1russell7/visuals/marks#Mark
+Mark in ./three#RoomViewerOptions: @mark1russell7/visuals/marks#Mark
+MarkersOptions: @mark1russell7/visuals/markers#MarkersOptions
+PathEdge: @mark1russell7/collections/graph#PathEdge
+Point: @mark1russell7/layout-contract#Point
+Point3: @mark1russell7/layout-contract#Point3
+Ring: @mark1russell7/layout-contract#Ring
+Rotation3: @mark1russell7/layout-contract#Rotation3
+Transform3: @mark1russell7/layout-contract#Transform3
+z: zod/mini#*
+
+## Private declarations
+
+### ~#Mark
+export type Mark = ReturnType<AddOnMarks<unknown>["marks"]>[number];
+
+### ~#SceneCounter
+interface SceneCounter {
+  add(value: number, attributes?: SceneAttributes): void;
+}
+
+### ~#SceneHistogram
+interface SceneHistogram {
+  record(value: number, attributes?: SceneAttributes): void;
+}
+
+### ~#SceneMeter
+interface SceneMeter {
+  createCounter(name: string, options?: SceneMetricOptions): SceneCounter;
+  createHistogram(name: string, options?: SceneMetricOptions): SceneHistogram;
+}
+
+### ~#SceneMetricOptions
+interface SceneMetricOptions {
+  readonly unit?: string;
+  readonly description?: string;
+  readonly advice?: {
+    readonly explicitBucketBoundaries?: number[];
+  };
+}
+
+### ~#SceneSpan
+interface SceneSpan {
+  setAttributes(attributes: SceneAttributes): unknown;
+  setStatus(status: {
+    readonly code: number;
+    readonly message?: string;
+  }): unknown;
+  recordException(exception: Error | string): unknown;
+  end(): void;
+}
+
+### ~#SceneTracer
+interface SceneTracer {
+  startSpan(name: string, options?: {
+    readonly attributes?: SceneAttributes;
+  }): SceneSpan;
+}
+
+### ~#Tracked
+declare class Tracked extends EventTarget {
+  protected readonly state: FakePageState;
+  constructor(state: FakePageState);
+  override addEventListener(type: string, listener: EventListenerOrEventListenerObject | null): void;
+  override removeEventListener(type: string, listener: EventListenerOrEventListenerObject | null): void;
+}
+
 ## Declarations
 
 ### .#ANCHOR_CODES
