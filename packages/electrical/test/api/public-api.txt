@@ -92,6 +92,31 @@ SAMPLE_ELECTRICAL_SURVEY: ./sample#SAMPLE_ELECTRICAL_SURVEY
 SAMPLE_SCENE_LAYER: ./sample#SAMPLE_SCENE_LAYER
 SAMPLE_SURVEY_LAYER: ./sample#SAMPLE_SURVEY_LAYER
 
+## Names: form 2
+
+AddOn: @mark1russell7/room-view#AddOn
+AddOnFault: @mark1russell7/room-view#AddOnFault
+AddOnMarks: @mark1russell7/room-view/marks#AddOnMarks
+AddOnV1: @mark1russell7/room-view#AddOnV1
+Anchor: @mark1russell7/room-view#Anchor
+Axis: @mark1russell7/vex#Axis
+Expr: @mark1russell7/vex#Expr
+LayerForm: @mark1russell7/room-view#LayerForm
+LayerParse: @mark1russell7/room-view#LayerParse
+LayerPart: @mark1russell7/room-view#LayerPart
+Level: @mark1russell7/room-view#Level
+Mark: @mark1russell7/visuals/marks#Mark
+Result: @mark1russell7/vex#Result
+Scene: @mark1russell7/room-view#Scene
+SceneMountInput: @mark1russell7/room-view/catalog#SceneMountInput
+SceneMounted: @mark1russell7/room-view/catalog#SceneMounted
+SceneRecord: @mark1russell7/room-view/catalog#SceneRecord
+SceneSpace: @mark1russell7/room-view#SceneSpace
+Space: @mark1russell7/vex#Space
+Survey: @mark1russell7/room-view#Survey
+WallFace: @mark1russell7/room-view#WallFace
+z: zod/mini#*
+
 ## Declarations
 
 ### .#CIRCUIT_CURRENT
